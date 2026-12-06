@@ -626,43 +626,44 @@ let workouts=Number(localStorage.getItem('fitoraWorkouts')||0);
 let minutes=Number(localStorage.getItem('fitoraMinutes')||0);
 let savedPlan=localStorage.getItem('fitoraPlan');
 
-const exercises={
- full:[
-  ['Squats','Leg strength','8–12 reps'],
+
+const exercises = {
+ full: [
+  ['Bodyweight squats','Leg strength','8–12 reps'],
   ['Wall push-ups','Upper body','8–12 reps'],
   ['Glute bridges','Hip strength','10 reps'],
   ['Bird dogs','Core stability','8 each side'],
-  ['Gentle stretching','Recovery','2 minutes']
+  ['Marching in place','Cardio','2 minutes']
  ],
- upper:[
+ upper: [
   ['Wall push-ups','Upper body','8–12 reps'],
   ['Arm circles','Shoulder mobility','30 seconds'],
-  ['Bird dogs','Core stability','8 each side'],
   ['Wall angels','Shoulder mobility','8 reps'],
-  ['Gentle stretching','Recovery','2 minutes']
+  ['Bird dogs','Core stability','8 each side'],
+  ['Standing arm raises','Shoulders','10 reps']
  ],
- lower:[
+ lower: [
   ['Bodyweight squats','Legs','8–12 reps'],
   ['Glute bridges','Hips','10 reps'],
   ['Calf raises','Lower legs','12 reps'],
   ['Standing leg raises','Legs','8 each side'],
-  ['Gentle stretching','Recovery','2 minutes']
+  ['Reverse lunges','Legs','6 each side']
  ],
- cardio:[
-  ['Brisk walking','Cardio','5 minutes'],
+ cardio: [
   ['Marching in place','Cardio','2 minutes'],
   ['Step touches','Cardio','2 minutes'],
   ['Easy dancing','Cardio','2 minutes'],
-  ['Gentle walking','Recovery','2 minutes']
+  ['Brisk walking','Cardio','5 minutes'],
+  ['Standing knee lifts','Cardio','1 minute']
  ],
- flexibility:[
+ flexibility: [
   ['Shoulder stretches','Upper body','20 seconds'],
   ['Gentle hamstring stretch','Legs','20 seconds'],
   ['Cat-cow stretch','Back mobility','8 reps'],
   ['Side stretch','Mobility','20 seconds'],
   ['Gentle breathing','Recovery','1 minute']
  ],
- core:[
+ core: [
   ['Bird dogs','Core','8 each side'],
   ['Dead bugs','Core','8 reps'],
   ['Modified plank','Stability','10–15 seconds'],
@@ -671,6 +672,28 @@ const exercises={
  ]
 };
 
+// HOME EXERCISES: NO GYM EQUIPMENT
+const homeExercises = exercises;
+
+// GYM EXERCISES: EQUIPMENT OPTIONS
+const gymExercises = {
+ ...exercises,
+ upper: [
+  ['Chest press machine','Chest','8–12 reps'],
+  ['Lat pulldown machine','Back','8–12 reps'],
+  ['Seated row machine','Back','8–12 reps'],
+  ['Shoulder press machine','Shoulders','8–12 reps'],
+  ['Cable triceps pushdown','Arms','8–12 reps']
+ ],
+ lower: [
+  ['Leg press machine','Legs','8–12 reps'],
+  ['Seated leg curl','Hamstrings','8–12 reps'],
+  ['Leg extension machine','Quadriceps','8–12 reps'],
+  ['Calf raise machine','Calves','10–12 reps'],
+  ['Bodyweight glute bridges','Hips','10 reps']
+ ]
+};
+k
 function switchAuth(mode){
  document.getElementById('signupForm').classList.toggle('active',mode==='signup');
  document.getElementById('loginForm').classList.toggle('active',mode==='login');
