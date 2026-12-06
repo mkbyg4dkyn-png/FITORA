@@ -4,185 +4,374 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>FITORA </title>
+<meta name="theme-color" content="#090914">
+<title>FITORA</title>
+
 <style>
-*{box-sizing:border-box}.page{display:none}
-.page.active{display:block}
-
-nav{
-display:flex;
-justify-content:space-around;
-gap:5px;
-padding:12px 4px;
-position:sticky;
-bottom:0;
-z-index:100;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090914;
+ color:white;
+ font-family:Arial,sans-serif;
 }
-
-nav button{
-flex:1;
-font-size:11px;
-padding:10px 3px;
+button,input,select{font:inherit}
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:12px;
+ padding:13px 17px;
+ color:white;
+ font-weight:bold;
+ background:linear-gradient(100deg,#a855f7,#2563eb);
 }
-body{margin:0;background:#090914;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#151326;border-bottom:1px solid #49346b}
-.logo{font-size:28px;font-weight:900;color:#c084fc;letter-spacing:3px}
+button:active{transform:scale(.98)}
+input,select{
+ width:100%;
+ padding:14px;
+ margin:8px 0 18px;
+ border-radius:11px;
+ border:1px solid #51416f;
+ background:#171329;
+ color:white;
+ outline:none;
+}
+label{display:block;color:#ddd3f7;font-size:14px;font-weight:bold}
+p{color:#c5c1d6;line-height:1.55}
+h1{
+ font-size:34px;
+ background:linear-gradient(90deg,#c084fc,#38bdf8,#fb923c);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+h2{color:#d6c4ff}
+header{
+ position:sticky;
+ top:0;
+ z-index:50;
+ padding:15px 19px;
+ background:#151326ee;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #49346b;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.logo{font-size:27px;font-weight:900;color:#c084fc;letter-spacing:3px}
+.tag,.eyebrow{font-size:11px;color:#bba3ed;letter-spacing:2px;font-weight:bold}
+.menu-button{font-size:22px;padding:10px 15px}
+.menu-panel{
+ display:none;
+ position:absolute;
+ top:75px;
+ right:14px;
+ width:220px;
+ padding:10px;
+ background:#211a38;
+ border:1px solid #70539b;
+ border-radius:16px;
+ box-shadow:0 15px 40px #0009;
+}
+.menu-panel.open{display:block}
+.menu-panel button{
+ width:100%;
+ text-align:left;
+ margin:4px 0;
+ background:transparent;
+ border:1px solid transparent;
+}
+.menu-panel button:hover{background:#3b2c5b;border-color:#7152a0}
 main{max-width:760px;margin:auto;padding:20px}
-h1{font-size:32px;background:linear-gradient(90deg,#c084fc,#38bdf8,#fb923c);-webkit-background-clip:text;color:transparent}
-h2{color:#c4b5fd}
-p{color:#c5c1d6;line-height:1.5}
-.card{background:linear-gradient(140deg,#292044,#142b48);border:1px solid #59447d;border-radius:18px;padding:18px;margin:15px 0}
-button{background:linear-gradient(90deg,#a855f7,#2563eb);color:white;border:0;border-radius:12px;padding:14px;font-weight:bold}
-.exercise{background:#201c35;border:1px solid #554275;border-radius:16px;margin:15px 0;overflow:hidden}
-.exercise img{width:100%;height:180px;object-fit:cover}
-.exercise-info{padding:15px}
-.exercise a{color:#7dd3fc;font-weight:bold}
-nav{background:#171329;border-top:1px solid #49346b}
+.page{display:none}
+.page.active{display:block}
+.card{
+ background:linear-gradient(140deg,#292044,#142b48);
+ border:1px solid #59447d;
+ border-radius:18px;
+ padding:18px;
+ margin:15px 0;
+}
+.hero{padding:24px;background:linear-gradient(140deg,#39235c,#123b59)}
+.primary{width:100%;margin-top:10px}
+.secondary{background:#30234b;border:1px solid #7554a1}
+.small{font-size:12px;color:#bdb4d0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{
+ padding:18px;
+ background:#201a35;
+ border:1px solid #59447d;
+ border-radius:15px;
+}
+.stat strong{display:block;font-size:27px;color:#c084fc}
+.stat span{display:block;margin-top:5px}
+.exercise{
+ background:#201c35;
+ border:1px solid #554275;
+ border-radius:14px;
+ padding:14px;
+ margin:12px 0;
+}
+.exercise strong{display:block;color:white;margin-bottom:7px}
+.exercise span{display:block;color:#bdb4d0;font-size:13px}
+.day{background:#17152b;border:1px solid #51416f;border-radius:15px;padding:15px;margin:14px 0}
+.day h3{color:#c4b5fd}
+.badge{
+ display:inline-block;
+ background:#59358a;
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:10px;
+}
+#authScreen{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:22px;
+ background:radial-gradient(ellipse at top,#302052,#090914 65%);
+}
+.auth-card{
+ width:100%;
+ max-width:440px;
+ background:#171329;
+ border:1px solid #604786;
+ border-radius:24px;
+ padding:25px;
+ box-shadow:0 20px 70px #0008;
+}
+.auth-logo{
+ font-size:38px;
+ font-weight:900;
+ letter-spacing:5px;
+ color:#c084fc;
+ text-align:center;
+ margin-bottom:8px;
+}
+.auth-sub{text-align:center;color:#bdb4d0}
+.auth-tabs{display:flex;gap:8px;margin:22px 0}
+.auth-tabs button{flex:1;background:#302747}
+.auth-tabs button.selected{background:linear-gradient(100deg,#a855f7,#2563eb)}
+.auth-form{display:none}
+.auth-form.active{display:block}
+.notice{
+ font-size:11px;
+ color:#a99cbd;
+ line-height:1.5;
+ margin-top:14px;
+}
+.hidden{display:none!important}
+footer{text-align:center;padding:30px;color:#827795;font-size:11px}
+@media(min-width:650px){
+ main{padding:28px}
+ .menu-panel{right:20px}
+}
 </style>
 </head>
+
 <body>
+
+<!-- SIGN UP / LOGIN -->
+<section id="authScreen">
+ <div class="auth-card">
+  <div class="auth-logo">FITORA</div>
+  <p class="auth-sub">✦ YOUR PERSONAL FITNESS COMPANION</p>
+  <h1 style="text-align:center">Start your journey.</h1>
+  <p style="text-align:center">Build healthy habits. Move at your own pace. Become stronger.</p>
+
+  <div class="auth-tabs">
+   <button id="signupTab" class="selected" onclick="switchAuth('signup')">Sign Up</button>
+   <button id="loginTab" onclick="switchAuth('login')">Log In</button>
+  </div>
+
+  <form id="signupForm" class="auth-form active">
+   <label>Your name</label>
+   <input id="signupName" type="text" placeholder="Enter your name" required maxlength="40">
+
+   <label>Email address</label>
+   <input id="signupEmail" type="email" placeholder="Enter your email" required>
+
+   <label>Password</label>
+   <input id="signupPassword" type="password" placeholder="Create a password" required minlength="6">
+
+   <button class="primary" type="submit">Create my FITORA profile →</button>
+  </form>
+
+  <form id="loginForm" class="auth-form">
+   <label>Email address</label>
+   <input id="loginEmail" type="email" placeholder="Enter your email" required>
+   <button class="primary" type="submit">Continue →</button>
+  </form>
+
+  <p class="notice">
+   This version creates a profile on this device only. It does not provide secure online accounts, and passwords are never saved. Use a demo password, not a password you use elsewhere.
+  </p>
+ </div>
+</section>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+
 <header>
-<div class="logo">FIT<span>ORA</span></div>
-<div class="tag">✦ AI FITNESS COACH</div>
+ <div>
+  <div class="logo">FITORA</div>
+  <div class="tag">✦ AI FITNESS COACH</div>
+ </div>
+ <button class="menu-button" id="menuButton" onclick="toggleMenu()" aria-label="Open navigation menu">☰</button>
+
+ <div class="menu-panel" id="menuPanel">
+  <button onclick="navigate('home')">⌂ &nbsp; Home</button>
+  <button onclick="navigate('coach')">✦ &nbsp; AI Coach</button>
+  <button onclick="navigate('plans')">▤ &nbsp; My Plan</button>
+  <button onclick="navigate('daily')">◉ &nbsp; Daily Workout</button>
+  <button onclick="navigate('library')">▦ &nbsp; Exercise Library</button>
+  <button onclick="navigate('profile')">● &nbsp; My Profile</button>
+ </div>
 </header>
 
 <main>
+
 <section id="home" class="page active">
-<p class="eyebrow">WELCOME TO YOUR FITNESS JOURNEY</p>
-<h1>Train smarter.<br>Become stronger.</h1>
-<p>Your fitness journey, organised around your goals.</p>
+ <p class="eyebrow">WELCOME TO YOUR FITNESS JOURNEY</p>
+ <h1>Train smarter.<br>Become stronger.</h1>
+ <p>Your fitness journey, organised around your goals.</p>
 
-<div class="card hero">
-<div class="eyebrow">FITORA PERSONAL COACH</div>
-<h2>Your personal fitness planner.</h2>
-<p>Create a weekly workout schedule and individual daily sessions.</p>
-<button class="primary" onclick="show('coach')">Build my workout plan →</button>
-</div>
+ <div class="card hero">
+  <div class="eyebrow">FITORA PERSONAL COACH</div>
+  <h2>Your personal fitness planner.</h2>
+  <p>Create a weekly workout schedule and individual daily sessions.</p>
+  <button class="primary" onclick="navigate('coach')">Build my workout plan →</button>
+ </div>
 
-<h2>Your dashboard</h2>
-<div class="stats">
-<div class="stat"><strong id="workoutCount">0</strong><span class="small">Completed workouts</span></div>
-<div class="stat"><strong id="minuteCount">0</strong><span class="small">Training minutes</span></div>
-</div>
+ <h2>Your dashboard</h2>
+ <div class="stats">
+  <div class="stat"><strong id="workoutCount">0</strong><span class="small">Completed workouts</span></div>
+  <div class="stat"><strong id="minuteCount">0</strong><span class="small">Training minutes</span></div>
+ </div>
 
-<div class="card">
-<h3>Your latest plan</h3>
-<p id="latest">You haven't generated a plan yet.</p>
-<button class="secondary" onclick="show('plans')">View my plans</button>
-</div>
+ <div class="card">
+  <h3>Your latest plan</h3>
+  <p id="latest">You haven't generated a plan yet.</p>
+  <button class="secondary" onclick="navigate('plans')">View my plans</button>
+ </div>
 </section>
 
 <section id="coach" class="page">
-<p class="eyebrow">PERSONALISED FITNESS</p>
-<h1>Build your plan.</h1>
-<p>Tell FITORA about your training preferences.</p>
-<div class="card">
-<label>What is your main goal?</label>
-<select id="goal">
-<option>General fitness</option>
-<option>Build strength</option>
-<option>Improve endurance</option>
-<option>Improve flexibility</option>
-<option>Stay active</option>
-</select>
-<label>What is your experience?</label>
-<select id="level">
-<option>Beginner</option>
-<option>Intermediate</option>
-<option>Advanced</option>
-</select>
-<label>Where do you exercise?</label>
-<select id="place">
-<option>At home, no equipment</option>
-<option>At home, with equipment</option>
-<option>At the gym</option>
-</select>
-<label>How many days per week?</label>
-<select id="days">
-<option value="2">2 days</option>
-<option value="3" selected>3 days</option>
-<option value="4">4 days</option>
-<option value="5">5 days</option>
-</select>
-<label>How much time per workout?</label>
-<select id="time">
-<option value="15">15 minutes</option>
-<option value="20">20 minutes</option>
-<option value="30">30 minutes</option>
-<option value="45">45 minutes</option>
-</select>
-<button class="primary" onclick="generatePlan()">Generate my weekly plan →</button>
-<p class="small">Personalised demonstration planner. Real AI connection is coming in a future update.</p>
-</div>
+ <p class="eyebrow">PERSONALISED FITNESS</p>
+ <h1>Build your plan.</h1>
+ <p>Tell FITORA about your training preferences.</p>
+
+ <div class="card">
+  <label>Main goal</label>
+  <select id="goal">
+   <option>General fitness</option>
+   <option>Build strength</option>
+   <option>Improve endurance</option>
+   <option>Improve flexibility</option>
+   <option>Stay active</option>
+  </select>
+
+  <label>Experience</label>
+  <select id="level">
+   <option>Beginner</option>
+   <option>Intermediate</option>
+   <option>Advanced</option>
+  </select>
+
+  <label>Where do you exercise?</label>
+  <select id="place">
+   <option>At home, no equipment</option>
+   <option>At home, with equipment</option>
+   <option>At the gym</option>
+  </select>
+
+  <label>Days per week</label>
+  <select id="days">
+   <option value="2">2 days</option>
+   <option value="3" selected>3 days</option>
+   <option value="4">4 days</option>
+   <option value="5">5 days</option>
+  </select>
+
+  <label>Time per workout</label>
+  <select id="time">
+   <option value="15">15 minutes</option>
+   <option value="20">20 minutes</option>
+   <option value="30">30 minutes</option>
+   <option value="45">45 minutes</option>
+  </select>
+
+  <button class="primary" onclick="generatePlan()">Generate my weekly plan →</button>
+  <p class="small">FITORA uses a built-in workout planner. Live AI generation is not connected yet.</p>
+ </div>
 </section>
 
 <section id="plans" class="page">
-<p class="eyebrow">YOUR PERSONAL PROGRAMME</p>
-<h1>My weekly plan</h1>
-<div id="weeklyResult" class="card">
-<p>Your plan will appear here after generation.</p>
-</div>
-<button class="secondary" onclick="show('coach')">Create another plan</button>
+ <p class="eyebrow">YOUR PERSONAL PROGRAMME</p>
+ <h1>My weekly plan</h1>
+ <div id="weeklyResult" class="card">
+  <p>Your plan will appear here after generation.</p>
+ </div>
+ <button class="secondary" onclick="navigate('coach')">Create another plan</button>
 </section>
 
 <section id="daily" class="page">
-<p class="eyebrow">DAILY TRAINING</p>
-<h1>Today's workout</h1>
-<p>Generate an individual training session.</p>
-<div class="card">
-<label>Choose your session</label>
-<select id="dailyType">
-<option>Full body</option>
-<option>Upper body</option>
-<option>Lower body</option>
-<option>Cardio</option>
-<option>Flexibility</option>
-<option>Core</option>
-</select>
-<label>Session duration</label>
-<select id="dailyTime">
-<option value="15">15 minutes</option>
-<option value="20">20 minutes</option>
-<option value="30">30 minutes</option>
-</select>
-<button class="primary" onclick="generateDaily()">Generate today's workout →</button>
-</div>
-<div id="dailyResult"></div>
+ <p class="eyebrow">DAILY TRAINING</p>
+ <h1>Today's workout</h1>
+ <p>Generate an individual training session.</p>
+
+ <div class="card">
+  <label>Choose your session</label>
+  <select id="dailyType">
+   <option>Full body</option>
+   <option>Upper body</option>
+   <option>Lower body</option>
+   <option>Cardio</option>
+   <option>Flexibility</option>
+   <option>Core</option>
+  </select>
+
+  <label>Session duration</label>
+  <select id="dailyTime">
+   <option value="15">15 minutes</option>
+   <option value="20">20 minutes</option>
+   <option value="30">30 minutes</option>
+  </select>
+
+  <button class="primary" onclick="generateDaily()">Generate today's workout →</button>
+ </div>
+ <div id="dailyResult"></div>
 </section>
 
 <section id="library" class="page">
-<p class="eyebrow">EXPLORE EXERCISES</p>
-<h1>Exercise library</h1>
-<div class="card" id="libraryItems"></div>
+ <p class="eyebrow">EXPLORE EXERCISES</p>
+ <h1>Exercise library</h1>
+ <div class="card" id="libraryItems"></div>
 </section>
 
 <section id="profile" class="page">
-<p class="eyebrow">YOUR ACCOUNT</p>
-<h1>My profile</h1>
-<div class="card">
-<h2>Welcome to FITORA</h2>
-<p>Your fitness goals and activity.</p>
-<div class="stats">
-<div class="stat"><strong id="profileWorkouts">0</strong><span class="small">Workouts</span></div>
-<div class="stat"><strong id="profileMinutes">0</strong><span class="small">Minutes</span></div>
-</div>
-</div>
-<div class="card">
-<h3>About FITORA</h3>
-<p>Your personal fitness companion. Train at your pace and build healthy habits.</p>
-</div>
-</section>
-</main>
+ <p class="eyebrow">YOUR ACCOUNT</p>
+ <h1>My profile</h1>
 
-<nav>
-<button class="active" onclick="show('home',this)">⌂<br>Home</button>
-<button onclick="show('coach',this)">✦<br>AI Coach</button>
-<button onclick="show('plans',this)">▤<br>My Plan</button>
-<button onclick="show('daily',this)">◉<br>Daily</button>
-<button onclick="show('library',this)">▦<br>Library</button>
-<button onclick="show('profile',this)">●<br>Profile</button>
-</nav>
+ <div class="card">
+  <h2 id="profileName">Welcome to FITORA</h2>
+  <p id="profileEmail">Your fitness goals and activity.</p>
+  <div class="stats">
+   <div class="stat"><strong id="profileWorkouts">0</strong><span class="small">Workouts</span></div>
+   <div class="stat"><strong id="profileMinutes">0</strong><span class="small">Minutes</span></div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>About FITORA</h3>
+  <p>Your personal fitness companion. Train at your pace and build healthy habits.</p>
+ </div>
+
+ <button class="secondary" onclick="signOut()">Sign out</button>
+</section>
+
+</main>
+<footer>FITORA · TRAIN AT YOUR OWN PACE</footer>
+</div>
 
 <script>
 let workouts=Number(localStorage.getItem('fitoraWorkouts')||0);
@@ -190,138 +379,239 @@ let minutes=Number(localStorage.getItem('fitoraMinutes')||0);
 let savedPlan=localStorage.getItem('fitoraPlan');
 
 const exercises={
-full:[
-['Squats','Leg strength','8–12 reps'],
-['Wall push-ups','Upper body','8–12 reps'],
-['Glute bridges','Hip strength','10 reps'],
-['Bird dogs','Core stability','8 each side'],
-['Gentle stretching','Recovery','2 minutes']
-],
-upper:[
-['Wall push-ups','Upper body','10 reps'],
-['Arm circles','Shoulder mobility','30 seconds'],
-['Bird dogs','Core stability','8 each side']
-],
-lower:[
-['Bodyweight squats','Legs','10 reps'],
-['Glute bridges','Hips','10 reps'],
-['Calf raises','Lower legs','12 reps']
-],
-cardio:[
-['Brisk walking','Cardio','5 minutes'],
-['Marching in place','Cardio','2 minutes'],
-['Step touches','Cardio','2 minutes']
-],
-flexibility:[
-['Shoulder stretches','Upper body','30 seconds'],
-['Gentle hamstring stretch','Legs','20 seconds'],
-['Cat-cow stretch','Back mobility','8 reps']
-],
-core:[
-['Bird dogs','Core','8 each side'],
-['Dead bugs','Core','8 reps'],
-['Modified plank','Stability','15 seconds']
-]
+ full:[
+  ['Squats','Leg strength','8–12 reps'],
+  ['Wall push-ups','Upper body','8–12 reps'],
+  ['Glute bridges','Hip strength','10 reps'],
+  ['Bird dogs','Core stability','8 each side'],
+  ['Gentle stretching','Recovery','2 minutes']
+ ],
+ upper:[
+  ['Wall push-ups','Upper body','8–12 reps'],
+  ['Arm circles','Shoulder mobility','30 seconds'],
+  ['Bird dogs','Core stability','8 each side'],
+  ['Wall angels','Shoulder mobility','8 reps'],
+  ['Gentle stretching','Recovery','2 minutes']
+ ],
+ lower:[
+  ['Bodyweight squats','Legs','8–12 reps'],
+  ['Glute bridges','Hips','10 reps'],
+  ['Calf raises','Lower legs','12 reps'],
+  ['Standing leg raises','Legs','8 each side'],
+  ['Gentle stretching','Recovery','2 minutes']
+ ],
+ cardio:[
+  ['Brisk walking','Cardio','5 minutes'],
+  ['Marching in place','Cardio','2 minutes'],
+  ['Step touches','Cardio','2 minutes'],
+  ['Easy dancing','Cardio','2 minutes'],
+  ['Gentle walking','Recovery','2 minutes']
+ ],
+ flexibility:[
+  ['Shoulder stretches','Upper body','20 seconds'],
+  ['Gentle hamstring stretch','Legs','20 seconds'],
+  ['Cat-cow stretch','Back mobility','8 reps'],
+  ['Side stretch','Mobility','20 seconds'],
+  ['Gentle breathing','Recovery','1 minute']
+ ],
+ core:[
+  ['Bird dogs','Core','8 each side'],
+  ['Dead bugs','Core','8 reps'],
+  ['Modified plank','Stability','10–15 seconds'],
+  ['Glute bridges','Hips and core','10 reps'],
+  ['Gentle stretching','Recovery','2 minutes']
+ ]
 };
 
-function show(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-update();
+function switchAuth(mode){
+ document.getElementById('signupForm').classList.toggle('active',mode==='signup');
+ document.getElementById('loginForm').classList.toggle('active',mode==='login');
+ document.getElementById('signupTab').classList.toggle('selected',mode==='signup');
+ document.getElementById('loginTab').classList.toggle('selected',mode==='login');
+}
+
+function enterApp(profile){
+ localStorage.setItem('fitoraProfile',JSON.stringify(profile));
+ document.getElementById('authScreen').classList.add('hidden');
+ document.getElementById('app').classList.remove('hidden');
+ document.getElementById('profileName').textContent='Welcome, '+profile.name+'!';
+ document.getElementById('profileEmail').textContent=profile.email;
+ update();
+}
+
+document.getElementById('signupForm').addEventListener('submit',function(event){
+ event.preventDefault();
+ const name=document.getElementById('signupName').value.trim();
+ const email=document.getElementById('signupEmail').value.trim().toLowerCase();
+ const password=document.getElementById('signupPassword').value;
+
+ if(!name||!email||password.length<6){
+  alert('Please enter your name, a valid email and a password of at least 6 characters.');
+  return;
+ }
+
+ enterApp({name,email});
+});
+
+document.getElementById('loginForm').addEventListener('submit',function(event){
+ event.preventDefault();
+ const email=document.getElementById('loginEmail').value.trim().toLowerCase();
+ const profile=JSON.parse(localStorage.getItem('fitoraProfile')||'null');
+
+ if(profile&&profile.email===email){
+  enterApp(profile);
+ }else{
+  alert('No matching local profile was found on this device. Please sign up first.');
+ }
+});
+
+function signOut(){
+ localStorage.removeItem('fitoraProfile');
+ document.getElementById('app').classList.add('hidden');
+ document.getElementById('authScreen').classList.remove('hidden');
+ switchAuth('signup');
+}
+
+function toggleMenu(){
+ document.getElementById('menuPanel').classList.toggle('open');
+}
+
+function navigate(id){
+ document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.getElementById('menuPanel').classList.remove('open');
+ update();
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function renderExercises(list){
-return list.map(e=>`<div class="exercise"><strong>${e[0]}</strong><span class="small">${e[1]} · ${e[2]}</span></div>`).join('');
+ return list.map(e=>`
+  <div class="exercise">
+   <strong>${e[0]}</strong>
+   <span>${e[1]} · ${e[2]}</span>
+  </div>
+ `).join('');
 }
 
 function generatePlan(){
-  const goal=document.getElementById('goal').value;
-  const level=document.getElementById('level').value;
-  const place=document.getElementById('place').value;
-  const days=Number(document.getElementById('days').value);
-  const time=Number(document.getElementById('time').value);
+ const goal=document.getElementById('goal').value;
+ const level=document.getElementById('level').value;
+ const place=document.getElementById('place').value;
+ const days=Number(document.getElementById('days').value);
+ const time=Number(document.getElementById('time').value);
 
-  const sessions={
-    'General fitness':['full','cardio','flexibility','lower','upper'],
-    'Build strength':['upper','lower','full','upper','lower'],
-    'Improve endurance':['cardio','full','cardio','lower','flexibility'],
-    'Improve flexibility':['flexibility','flexibility','full','lower','upper'],
-    'Stay active':['full','cardio','lower','flexibility','upper']
-  };
+ const sessions={
+  'General fitness':['full','cardio','flexibility','lower','upper'],
+  'Build strength':['upper','lower','full','upper','lower'],
+  'Improve endurance':['cardio','full','cardio','lower','flexibility'],
+  'Improve flexibility':['flexibility','flexibility','full','lower','upper'],
+  'Stay active':['full','cardio','lower','flexibility','upper']
+ };
 
-  const names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-  const selected=sessions[goal] || sessions['General fitness'];
-  const trainingDays=names.filter((day,i)=>i%Math.ceil(7/days)===0).slice(0,days);
+ const names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+ const selected=sessions[goal]||sessions['General fitness'];
+ const trainingIndexes=Array.from({length:days},(_,i)=>Math.round(i*6/(days-1)));
 
-  let html=`<div class="eyebrow">YOUR CUSTOM PLAN</div>
+ let html=`
+  <div class="eyebrow">YOUR CUSTOM PLAN</div>
   <h2>${goal}</h2>
-  <p class="small">${level} · ${place} · ${days} training days · ${time} minutes</p>`;
+  <p class="small">${level} · ${place} · ${days} training days · ${time} minutes</p>
+ `;
 
-  let workoutIndex=0;
+ let workoutIndex=0;
 
-  names.forEach(day=>{
-    if(trainingDays.includes(day)){
-      const key=selected[workoutIndex%selected.length];
-      html+=`<div class="day card">
-        <h3>${day} · ${key.toUpperCase()}</h3>
-        ${renderExercises(exercises[key])}
-      </div>`;
-      workoutIndex++;
-    }else{
-      html+=`<div class="day card">
-        <h3>${day} · Recovery</h3>
-        <p class="small">Rest or enjoy gentle movement.</p>
-      </div>`;
-    }
-  });
+ names.forEach((day,i)=>{
+  if(trainingIndexes.includes(i)){
+   const key=selected[workoutIndex%selected.length];
+   html+=`
+    <div class="day">
+     <h3>${day} · <span class="badge">${key.toUpperCase()}</span></h3>
+     ${renderExercises(exercises[key])}
+    </div>
+   `;
+   workoutIndex++;
+  }else{
+   html+=`
+    <div class="day">
+     <h3>${day} · Recovery</h3>
+     <p class="small">Rest or enjoy gentle movement.</p>
+    </div>
+   `;
+  }
+ });
 
-  html+='<p class="small">Take breaks, use comfortable movements and stop if you feel pain or dizziness.</p>';
+ html+='<p class="small">Take breaks, use comfortable movements and stop if you feel pain or dizziness.</p>';
 
-  document.getElementById('weeklyResult').innerHTML=html;
-  localStorage.setItem('fitoraPlan',html);
-  localStorage.setItem('fitoraGoal',goal);
-  document.getElementById('latest').textContent=goal+' · '+days+' training days';
-
-  show('plans');
+ document.getElementById('weeklyResult').innerHTML=html;
+ localStorage.setItem('fitoraPlan',html);
+ localStorage.setItem('fitoraGoal',goal);
+ document.getElementById('latest').textContent=goal+' · '+days+' training days';
+ navigate('plans');
 }
 
 function generateDaily(){
-const type=document.getElementById('dailyType').value;
-const duration=Number(document.getElementById('dailyTime').value);
-const key=type.toLowerCase().includes('upper')?'upper':
-type.toLowerCase().includes('lower')?'lower':
-type.toLowerCase().includes('cardio')?'cardio':
-type.toLowerCase().includes('flexibility')?'flexibility':
-type.toLowerCase().includes('core')?'core':'full';
-document.getElementById('dailyResult').innerHTML=
-`<div class="card"><div class="eyebrow">YOUR DAILY SESSION</div><h2>${type}</h2><p>${duration} minutes · Beginner-friendly example</p>${renderExercises(exercises[key])}<button class="primary" onclick="completeWorkout(${duration})">Complete workout ✓</button></div>`;
+ const type=document.getElementById('dailyType').value;
+ const duration=Number(document.getElementById('dailyTime').value);
+ const key=type.toLowerCase().includes('upper')?'upper':
+  type.toLowerCase().includes('lower')?'lower':
+  type.toLowerCase().includes('cardio')?'cardio':
+  type.toLowerCase().includes('flexibility')?'flexibility':
+  type.toLowerCase().includes('core')?'core':'full';
+
+ document.getElementById('dailyResult').innerHTML=`
+  <div class="card">
+   <div class="eyebrow">YOUR DAILY SESSION</div>
+   <h2>${type}</h2>
+   <p>${duration} minutes · Beginner-friendly example</p>
+   ${renderExercises(exercises[key])}
+   <button class="primary" onclick="completeWorkout(${duration})">Complete workout ✓</button>
+  </div>
+ `;
 }
 
 function completeWorkout(duration){
-workouts++;
-minutes+=duration;
-localStorage.setItem('fitoraWorkouts',workouts);
-localStorage.setItem('fitoraMinutes',minutes);
-update();
-alert('Workout recorded. Great job!');
+ workouts++;
+ minutes+=duration;
+ localStorage.setItem('fitoraWorkouts',workouts);
+ localStorage.setItem('fitoraMinutes',minutes);
+ update();
+ alert('Workout recorded. Great job!');
 }
 
 function update(){
-['workoutCount','profileWorkouts'].forEach(id=>document.getElementById(id).textContent=workouts);
-['minuteCount','profileMinutes'].forEach(id=>document.getElementById(id).textContent=minutes);
+ ['workoutCount','profileWorkouts'].forEach(id=>{
+  document.getElementById(id).textContent=workouts;
+ });
+ ['minuteCount','profileMinutes'].forEach(id=>{
+  document.getElementById(id).textContent=minutes;
+ });
 }
 
 document.getElementById('libraryItems').innerHTML=
-Object.values(exercises).flat().filter((e,i,a)=>a.findIndex(x=>x[0]===e[0])===i)
-.map(e=>`<div class="exercise"><strong>${e[0]}</strong><span class="small">${e[1]} · ${e[2]}</span></div>`).join('');
+ Object.values(exercises).flat()
+ .filter((e,i,a)=>a.findIndex(x=>x[0]===e[0])===i)
+ .map(e=>`
+  <div class="exercise">
+   <strong>${e[0]}</strong>
+   <span>${e[1]} · ${e[2]}</span>
+  </div>
+ `).join('');
 
 if(savedPlan){
-document.getElementById('weeklyResult').innerHTML=savedPlan;
-document.getElementById('latest').textContent=localStorage.getItem('fitoraGoal')||'Your saved plan';
+ document.getElementById('weeklyResult').innerHTML=savedPlan;
+ document.getElementById('latest').textContent=localStorage.getItem('fitoraGoal')||'Your saved plan';
 }
+
+const existingProfile=JSON.parse(localStorage.getItem('fitoraProfile')||'null');
+if(existingProfile){
+ document.getElementById('authScreen').classList.add('hidden');
+ document.getElementById('app').classList.remove('hidden');
+ document.getElementById('profileName').textContent='Welcome, '+existingProfile.name+'!';
+ document.getElementById('profileEmail').textContent=existingProfile.email;
+}
+
 update();
 </script>
+
 </body>
 </html>
