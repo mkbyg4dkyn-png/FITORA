@@ -497,8 +497,8 @@ function generatePlan(){
  const goal=document.getElementById('goal').value;
  const level=document.getElementById('level').value;
  const place=document.getElementById('place').value;
- const days=Number(document.getElementById('days').value);
- const time=Number(document.getElementById('time').value);
+ const days=Math.max(1,Math.min(5,Number(document.getElementById('days').value)));
+ const time=Math.max(10,Number(document.getElementById('time').value));
 
  const sessions={
   'General fitness':['full','cardio','flexibility','lower','upper'],
@@ -510,10 +510,14 @@ function generatePlan(){
 
  const names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
  const selected=sessions[goal]||sessions['General fitness'];
- const trainingIndexes=Array.from({length:days},(_,i)=>Math.round(i*6/(days-1)));
+
+ // Spread training days across the week.
+ const trainingIndexes=Array.from({length:days},(_,i)=>
+  Math.round(i*6/Math.max(1,days-1))
+ );
 
  let html=`
-  <div class="eyebrow">YOUR CUSTOM PLAN</div>
+  <div class="eyebrow">FITORA SMART WORKOUT PLAN</div>
   <h2>${goal}</h2>
   <p class="small">${level} · ${place} · ${days} training days · ${time} minutes</p>
  `;
@@ -523,10 +527,15 @@ function generatePlan(){
  names.forEach((day,i)=>{
   if(trainingIndexes.includes(i)){
    const key=selected[workoutIndex%selected.length];
+   const allExercises=exercises[key]||exercises.full;
+   const safeExercises=allExercises.slice(0,5);
+
    html+=`
     <div class="day">
      <h3>${day} · <span class="badge">${key.toUpperCase()}</span></h3>
-     ${renderExercises(exercises[key])}
+     <p class="small">5 exercises · 3 sets each</p>
+     ${renderExercises(safeExercises)}
+     <p class="small">Rest 60–90 seconds when needed. Adjust the workout to your energy and ability.</p>
     </div>
    `;
    workoutIndex++;
@@ -540,7 +549,7 @@ function generatePlan(){
   }
  });
 
- html+='<p class="small">Take breaks, use comfortable movements and stop if you feel pain or dizziness.</p>';
+ html+='<p class="small">FITORA tip: Start comfortably, focus on good technique, and stop if you feel pain or dizziness.</p>';
 
  document.getElementById('weeklyResult').innerHTML=html;
  localStorage.setItem('fitoraPlan',html);
@@ -548,6 +557,7 @@ function generatePlan(){
  document.getElementById('latest').textContent=goal+' · '+days+' training days';
  navigate('plans');
 }
+
 
 function generateDaily(){
  const type=document.getElementById('dailyType').value;
