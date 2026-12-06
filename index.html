@@ -841,7 +841,8 @@ function generatePlan(){
  names.forEach((day,i)=>{
   if(trainingIndexes.includes(i)){
    const key=selected[workoutIndex%selected.length];
-   const allExercises=exercises[key]||exercises.full;
+   const exerciseLibrary = place.toLowerCase().includes('gym') ? gymExercises : homeExercises;
+const allExercises = exerciseLibrary[key] || exerciseLibrary.full;
    const safeExercises=allExercises.slice(0,5);
 
    html+=`
