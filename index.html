@@ -686,7 +686,18 @@ function enterApp(profile){
  document.getElementById('profileEmail').textContent=profile.email;
  update();
 }
+const menuHint = document.getElementById('menuHint');
 
+if (menuHint) {
+  menuHint.style.display = 'flex';
+  menuHint.style.animation = 'none';
+  void menuHint.offsetWidth;
+  menuHint.style.animation = 'hintFade 5s ease forwards';
+
+  setTimeout(function () {
+    menuHint.style.display = 'none';
+  }, 5000);
+}
 document.getElementById('signupForm').addEventListener('submit',function(event){
  event.preventDefault();
  const name=document.getElementById('signupName').value.trim();
