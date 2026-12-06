@@ -1,0 +1,354 @@
+HTML
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#080808">
+
+<title>FITORA | Your Fitness</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#080808;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+header{padding:25px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #242424}
+
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+
+.logo span{color:#aaa}
+
+.profile{background:#222;border-radius:50%;padding:11px}
+
+main{padding:22px;max-width:850px;margin:auto}
+
+h1{font-size:31px;margin-bottom:5px}
+
+.muted{color:#888}
+
+.card{background:#151515;border:1px solid #292929;border-radius:18px;padding:20px;margin:18px 0}
+
+.hero{background:linear-gradient(135deg,#242424,#101010);padding:25px}
+
+.hero h2{font-size:26px}
+
+button{background:white;color:black;border:0;padding:13px 20px;border-radius:12px;font-weight:800;cursor:pointer}
+
+button.secondary{background:#292929;color:white}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+.stat{background:#171717;padding:15px;border-radius:15px;text-align:center}
+
+.stat strong{display:block;font-size:25px}
+
+.stat small{color:#888}
+
+.workout{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.workout h3{margin-bottom:5px}
+
+nav{display:flex;justify-content:space-around;background:#151515;border-top:1px solid #292929;padding:15px;position:sticky;bottom:0}
+
+nav button{background:none;color:#aaa;padding:8px;font-size:12px}
+
+nav button.active{color:white}
+
+.page{display:none}
+
+.page.active{display:block}
+
+.exercise{padding:14px 0;border-bottom:1px solid #292929}
+
+.exercise:last-child{border:0}
+
+.progress{height:9px;background:#333;border-radius:10px;overflow:hidden;margin-top:12px}
+
+.progress div{height:100%;background:white;width:0%}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">FIT<span>ORA</span></div>
+
+<div class="profile">👤</div>
+
+</header>
+
+<main>
+
+<section id="home" class="page active">
+
+<p class="muted">YOUR FITNESS JOURNEY STARTS HERE</p>
+
+<h1>Let's get stronger.</h1>
+
+<p class="muted">Every day is a new opportunity.</p>
+
+<div class="card hero">
+
+<p class="muted">TODAY'S CHALLENGE</p>
+
+<h2>Move your body.<br>Build your future.</h2>
+
+<p class="muted">Your fitness journey starts with one workout.</p>
+
+<button onclick="startWorkout()">Start workout →</button>
+
+</div>
+
+<h2>Your activity</h2>
+
+<div class="stats">
+
+<div class="stat"><strong id="completed">0</strong><small>Workouts</small></div>
+
+<div class="stat"><strong id="minutes">0</strong><small>Minutes</small></div>
+
+<div class="stat"><strong id="streak">0</strong><small>Day streak</small></div>
+
+</div>
+
+<h2>Recommended workout</h2>
+
+<div class="card workout">
+
+<div>
+
+<h3>Full Body Starter</h3>
+
+<p class="muted">15 minutes · Beginner</p>
+
+</div>
+
+<button onclick="startWorkout()">Start</button>
+
+</div>
+
+</section>
+
+<section id="workouts" class="page">
+
+<h1>Workouts</h1>
+
+<p class="muted">Choose your next challenge.</p>
+
+<div class="card">
+
+<h3>💪 Full Body</h3>
+
+<p class="muted">Train your whole body.</p>
+
+<button onclick="startWorkout()">Start workout</button>
+
+</div>
+
+<div class="card">
+
+<h3>🏃 Cardio</h3>
+
+<p class="muted">Improve your endurance.</p>
+
+<button onclick="startWorkout()">Start workout</button>
+
+</div>
+
+<div class="card">
+
+<h3>🧘 Flexibility</h3>
+
+<p class="muted">Stretch and improve mobility.</p>
+
+<button onclick="startWorkout()">Start workout</button>
+
+</div>
+
+<div class="card">
+
+<h3>🏋️ Strength</h3>
+
+<p class="muted">Build strength gradually.</p>
+
+<button onclick="startWorkout()">Start workout</button>
+
+</div>
+
+</section>
+
+<section id="library" class="page">
+
+<h1>Exercise library</h1>
+
+<p class="muted">Explore your exercises.</p>
+
+<div class="card">
+
+<div class="exercise"><h3>Push-ups</h3><p class="muted">Chest · Upper body</p></div>
+
+<div class="exercise"><h3>Squats</h3><p class="muted">Legs · Lower body</p></div>
+
+<div class="exercise"><h3>Plank</h3><p class="muted">Core · Stability</p></div>
+
+<div class="exercise"><h3>Jumping Jacks</h3><p class="muted">Cardio · Full body</p></div>
+
+<div class="exercise"><h3>Lunges</h3><p class="muted">Legs · Balance</p></div>
+
+</div>
+
+</section>
+
+<section id="progress" class="page">
+
+<h1>Your progress</h1>
+
+<p class="muted">Every small step counts.</p>
+
+<div class="card">
+
+<h3>Completed workouts</h3>
+
+<strong id="progressCount">0</strong>
+
+<div class="progress"><div id="progressBar"></div></div>
+
+<p class="muted">Your first goal: 5 workouts</p>
+
+</div>
+
+<div class="card">
+
+<h3>Total workout minutes</h3>
+
+<strong id="progressMinutes">0</strong>
+
+</div>
+
+</section>
+
+<section id="profile" class="page">
+
+<h1>Your profile</h1>
+
+<div class="card">
+
+<h2>Welcome to FITORA 👋</h2>
+
+<p class="muted">Your personal fitness space.</p>
+
+<p>Choose your goal:</p>
+
+<select id="goal" onchange="saveGoal()" style="background:#222;color:white;padding:12px;border-radius:10px;width:100%">
+
+<option>General fitness</option>
+
+<option>Build strength</option>
+
+<option>Improve endurance</option>
+
+<option>Improve flexibility</option>
+
+<option>Stay active</option>
+
+</select>
+
+</div>
+
+</section>
+
+</main>
+
+<nav>
+
+<button class="active" onclick="showPage('home',this)">Home</button>
+
+<button onclick="showPage('workouts',this)">Workouts</button>
+
+<button onclick="showPage('library',this)">Library</button>
+
+<button onclick="showPage('progress',this)">Progress</button>
+
+<button onclick="showPage('profile',this)">Profile</button>
+
+</nav>
+
+<script>
+
+let count=Number(localStorage.getItem('fitoraCount')||0);
+
+let minutes=Number(localStorage.getItem('fitoraMinutes')||0);
+
+function update(){
+
+document.getElementById('completed').textContent=count;
+
+document.getElementById('minutes').textContent=minutes;
+
+document.getElementById('progressCount').textContent=count;
+
+document.getElementById('progressMinutes').textContent=minutes;
+
+document.getElementById('progressBar').style.width=Math.min(count/5*100,100)+'%';
+
+}
+
+function showPage(id,btn){
+
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+btn.classList.add('active');
+
+update();
+
+}
+
+function startWorkout(){
+
+if(confirm('Complete a 15-minute FITORA workout?')){
+
+count++;
+
+minutes+=15;
+
+localStorage.setItem('fitoraCount',count);
+
+localStorage.setItem('fitoraMinutes',minutes);
+
+update();
+
+alert('Great job! Workout completed 🎉');
+
+}
+
+}
+
+function saveGoal(){
+
+localStorage.setItem('fitoraGoal',document.getElementById('goal').value);
+
+}
+
+document.getElementById('goal').value=localStorage.getItem('fitoraGoal')||'General fitness';
+
+update();
+
+</script>
+
+</body>
+
+</html>
