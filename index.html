@@ -7,7 +7,24 @@
 <meta name="theme-color" content="#090909">
 <title>FITORA </title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box}.page{display:none}
+.page.active{display:block}
+
+nav{
+display:flex;
+justify-content:space-around;
+gap:5px;
+padding:12px 4px;
+position:sticky;
+bottom:0;
+z-index:100;
+}
+
+nav button{
+flex:1;
+font-size:11px;
+padding:10px 3px;
+}
 body{margin:0;background:#090914;color:white;font-family:Arial,sans-serif}
 header{padding:22px;background:#151326;border-bottom:1px solid #49346b}
 .logo{font-size:28px;font-weight:900;color:#c084fc;letter-spacing:3px}
