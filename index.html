@@ -700,6 +700,35 @@ const gymExercises = {
  ]
 };
 function switchAuth(mode){
+
+let deferredInstallPrompt = null;
+
+window.addEventListener('beforeinstallprompt', function(event) {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+async function installFitora() {
+  const message = document.getElementById('installMessage');
+
+  if (window.matchMedia('(display-mode: standalone)').matches) {
+    message.textContent = 'FITORA is already installed!';
+    return;
+  }
+
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const result = await deferredInstallPrompt.userChoice;
+    message.textContent = result.outcome === 'accepted'
+      ? 'FITORA installation accepted! ❤️'
+      : 'You can install FITORA anytime.';
+    deferredInstallPrompt = null;
+    return;
+  }
+
+  message.textContent = 'On iPhone: Open FITORA in Safari, tap Share, choose Add to Home Screen, then tap Add.';
+}
+
  document.getElementById('signupForm').classList.toggle('active',mode==='signup');
  document.getElementById('loginForm').classList.toggle('active',mode==='login');
  document.getElementById('signupTab').classList.toggle('selected',mode==='signup');
