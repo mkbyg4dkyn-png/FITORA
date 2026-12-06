@@ -365,7 +365,39 @@ h1, h2 {
     pointer-events: none;
   }
 }
+/* FITORA MENU INTRO ARROW */
+#menuHint {
+  position: absolute;
+  top: 78px;
+  right: 12px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #ff5260;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px #ff2638;
+  animation: hintFade 5s ease forwards;
+  pointer-events: none;
+}
 
+.hint-arrow {
+  font-size: 35px;
+  animation: arrowBounce 0.7s infinite alternate;
+}
+
+@keyframes arrowBounce {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(5px); }
+}
+
+@keyframes hintFade {
+  0%, 75% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
 </style>
 </head>
 
