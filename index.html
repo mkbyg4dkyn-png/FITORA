@@ -887,6 +887,29 @@ function renderExercises(list){
 }
 
 function generatePlan(){
+  const generateButton = document.querySelector(
+  'button[onclick="generatePlan()"]'
+ );
+
+ if(generateButton){
+  generateButton.disabled = true;
+  generateButton.textContent = '⌛ FITORA AI IS THINKING...';
+ }
+
+ document.getElementById('weeklyResult').innerHTML = `
+  <div class="day" style="text-align:center;padding:40px 20px;">
+   <div style="font-size:45px;animation:spin 1.5s linear infinite;">✦</div>
+   <h2>FITORA AI IS THINKING...</h2>
+   <p class="small">Building your personalized workout plan</p>
+   <div style="display:flex;justify-content:center;gap:8px;">
+    <span class="thinking-dot">●</span>
+    <span class="thinking-dot">●</span>
+    <span class="thinking-dot">●</span>
+   </div>
+  </div>
+ `;
+
+ setTimeout(()=>{
  const goal=document.getElementById('goal').value;
  const level=document.getElementById('level').value;
  const place=document.getElementById('place').value;
@@ -945,12 +968,20 @@ const allExercises = exerciseLibrary[key] || exerciseLibrary.full;
 
  html+='<p class="small">FITORA tip: Start comfortably, focus on good technique, and stop if you feel pain or dizziness.</p>';
 
- document.getElementById('weeklyResult').innerHTML=html;
+    document.getElementById('weeklyResult').innerHTML=html;
  localStorage.setItem('fitoraPlan',html);
  localStorage.setItem('fitoraGoal',goal);
  document.getElementById('latest').textContent=goal+' · '+days+' training days';
+
+ if(generateButton){
+  generateButton.disabled = false;
+  generateButton.textContent = 'Generate my weekly plan →';
+ }
+
  navigate('plans');
-}
+
+ },5000);
+}         
 
 function generateDaily(){
  const type=document.getElementById('dailyType').value;
