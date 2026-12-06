@@ -243,6 +243,51 @@ input,select{background:#171717;border-color:#63303a;color:white}
 .video-link:hover{
  background:#ff2638;
 }
+
+/* FITORA 3.0 ANIMATIONS */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Smooth workout card entrance */
+.exercise {
+  animation: cardAppear 0.6s ease both;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.exercise:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 18px rgba(255, 38, 56, 0.3);
+}
+
+/* Smooth button effects */
+button,
+.video-link {
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+button:active,
+.video-link:active {
+  transform: scale(0.96);
+}
+
+/* Fade-in animation */
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glowing FITORA theme */
+h1, h2 {
+  text-shadow: 0 0 12px rgba(255, 38, 56, 0.25);
+}
+
 </style>
 </head>
 
