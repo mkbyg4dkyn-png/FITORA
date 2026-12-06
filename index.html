@@ -865,6 +865,13 @@ if(existingProfile){
 }
 
 update();
+
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    const loader = document.getElementById('fitoraLoader');
+    if (loader) loader.remove();
+  }, 3400);
+});
 </script>
 
 </body>
