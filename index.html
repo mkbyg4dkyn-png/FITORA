@@ -237,30 +237,54 @@ return list.map(e=>`<div class="exercise"><strong>${e[0]}</strong><span class="s
 }
 
 function generatePlan(){
-const goal=document.getElementById('goal').value;
-const level=document.getElementById('level').value;
-const place=document.getElementById('place').value;
-const days=Number(document.getElementById('days').value);
-const time=document.getElementById('time').value;
-const names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-const sessions=['full','lower','upper','cardio','flexibility'];
-let html=`<div class="eyebrow">YOUR CUSTOM PLAN</div><h2>${goal}</h2><p class="small">${level} · ${place} · ${days} training days · ${time} minutes</p>`;
-let made=0;
-names.forEach((day,i)=>{
-if(i>=days){
-html+=`<div class="day"><h3>${day} · Recovery</h3><p class="small">Rest or gentle movement.</p></div>`;
-}else{
-const key=sessions[made%sessions.length];
-html+=`<div class="day"><h3>${day} <span class="badge">${key.toUpperCase()}</span></h3>${renderExercises(exercises[key].slice(0,3))}</div>`;
-made++;
-}
-});
-html+='<p class="small">Start gently, take breaks, and stop if you feel pain, dizziness or unwell.</p>';
-document.getElementById('weeklyResult').innerHTML=html;
-localStorage.setItem('fitoraPlan',html);
-localStorage.setItem('fitoraGoal',goal);
-document.getElementById('latest').textContent=goal+' · '+days+' training days';
-show('plans');
+  const goal=document.getElementById('goal').value;
+  const level=document.getElementById('level').value;
+  const place=document.getElementById('place').value;
+  const days=Number(document.getElementById('days').value);
+  const time=Number(document.getElementById('time').value);
+
+  const sessions={
+    'General fitness':['full','cardio','flexibility','lower','upper'],
+    'Build strength':['upper','lower','full','upper','lower'],
+    'Improve endurance':['cardio','full','cardio','lower','flexibility'],
+    'Improve flexibility':['flexibility','flexibility','full','lower','upper'],
+    'Stay active':['full','cardio','lower','flexibility','upper']
+  };
+
+  const names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const selected=sessions[goal] || sessions['General fitness'];
+  const trainingDays=names.filter((day,i)=>i%Math.ceil(7/days)===0).slice(0,days);
+
+  let html=`<div class="eyebrow">YOUR CUSTOM PLAN</div>
+  <h2>${goal}</h2>
+  <p class="small">${level} · ${place} · ${days} training days · ${time} minutes</p>`;
+
+  let workoutIndex=0;
+
+  names.forEach(day=>{
+    if(trainingDays.includes(day)){
+      const key=selected[workoutIndex%selected.length];
+      html+=`<div class="day card">
+        <h3>${day} · ${key.toUpperCase()}</h3>
+        ${renderExercises(exercises[key])}
+      </div>`;
+      workoutIndex++;
+    }else{
+      html+=`<div class="day card">
+        <h3>${day} · Recovery</h3>
+        <p class="small">Rest or enjoy gentle movement.</p>
+      </div>`;
+    }
+  });
+
+  html+='<p class="small">Take breaks, use comfortable movements and stop if you feel pain or dizziness.</p>';
+
+  document.getElementById('weeklyResult').innerHTML=html;
+  localStorage.setItem('fitoraPlan',html);
+  localStorage.setItem('fitoraGoal',goal);
+  document.getElementById('latest').textContent=goal+' · '+days+' training days';
+
+  show('plans');
 }
 
 function generateDaily(){
