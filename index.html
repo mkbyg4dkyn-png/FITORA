@@ -1056,11 +1056,36 @@ function generateDiet(){
 
  const result = document.getElementById('dietResult');
 
+ const meals = [
+  {
+   name: "Breakfast",
+   food: "Eggs, wholegrain toast and fruit"
+  },
+  {
+   name: "Lunch",
+   food: "Grilled chicken, rice and vegetables"
+  },
+  {
+   name: "Dinner",
+   food: "Fish, potatoes and a fresh salad"
+  },
+  {
+   name: "Snack",
+   food: "Yoghurt, nuts or fresh fruit"
+  }
+ ];
+
  result.innerHTML = `
   <div class="card">
    <div class="eyebrow">✦ FITORA NUTRITION</div>
-   <h2>Preparing your suggestions...</h2>
-   <p>FITORA is organising healthy meal ideas for you.</p>
+   <h2>Your balanced meal ideas</h2>
+   <p>Goal: ${goal}</p>
+   ${meals.map(meal => `
+    <div class="exercise">
+     <strong>${meal.name}</strong>
+     <span>${meal.food}</span>
+    </div>
+   `).join('')}
   </div>
  `;
 }
