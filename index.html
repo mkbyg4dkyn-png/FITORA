@@ -624,6 +624,28 @@ footer {
   transform: translateY(0) scale(1);
 }
 
+@keyframes fitoraPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+    filter: drop-shadow(0 0 5px #9b6cff);
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+    filter: drop-shadow(0 0 18px #a875ff);
+  }
+}
+
+@keyframes fitoraLoading {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 </style>
 </head>
 
@@ -1157,33 +1179,59 @@ const meals = [
 
  ];
 
- result.innerHTML = `
+
+ const resultsHTML = `
   <div class="card">
    <div class="eyebrow">✦ FITORA NUTRITION</div>
-   <p class="muted">🍽️ ${totalMealIdeas} meal ideas available</p>
-   <p class="muted">
-  These are general meal ideas. Choose foods that suit your needs,
-  and speak with a healthcare professional for personalised dietary advice.
-</p>
-  <p class="small">
-  ⚠️ Always check ingredients for allergies or food intolerances.
-</p>
-   <p>Goal: ${goal}</p>
- <h2>Your meal ideas</h2>
-<p class="muted">💧 Remember to drink water regularly throughout the day, especially when exercising.</p>
-<p class="muted">Breakfast, lunch, dinner and snacks to help you stay fuelled throughout the day.</p>
+   <h2>Your meal ideas</h2>
+   <p class="muted">Stay nourished, hydrated and energised throughout your day.</p>
+
    ${[...meals].sort(() => Math.random() - 0.5).slice(0, 8).map(meal => `
     <div class="exercise">
-     <strong>${meal.name}</strong>
      <span>${meal.food}</span>
     </div>
    `).join('')}
   </div>
- <button class="primary" onclick="generateDiet()">
-  ↻ Generate a new meal selection
-</button>
+  <button class="primary" onclick="generateDiet()">
+   ↻ Generate a new selection
+  </button>
  `;
+
+ result.innerHTML = `
+  <div class="card" style="text-align:center;padding:40px 20px;">
+   <div style="font-size:42px;animation:fitoraPulse 1.5s infinite;">✦</div>
+   <h2>FITORA AI Coach</h2>
+   <p class="muted">Creating your nutrition experience...</p>
+   <div style="height:5px;background:#29233d;border-radius:20px;overflow:hidden;margin:25px 0;">
+    <div style="height:100%;width:100%;background:linear-gradient(90deg,#8055ff,#c49aff);transform-origin:left;animation:fitoraLoading 5s linear forwards;"></div>
+   </div>
+   <p class="muted">Preparing something just for you.</p>
+  </div>
+ `;
+
+ setTimeout(() => {
+  result.innerHTML = `
+   <div class="card" style="text-align:center;padding:30px 22px;">
+    <div style="font-size:38px;margin-bottom:15px;">♡</div>
+    <div class="eyebrow">✦ FITORA WELLNESS</div>
+    <h2>A little reminder before we begin</h2>
+    <p class="muted">
+     Your health comes first. These are general food suggestions,
+     not a personalised medical diet. Choose foods that meet your
+     needs, check for allergies and enjoy a balanced variety.
+    </p>
+    <p class="small">If you have specific dietary or medical needs, ask a qualified healthcare professional for guidance.</p>
+    <button class="primary" id="dietContinue">Continue</button>
+   </div>
+  `;
+
+  document.getElementById('dietContinue').addEventListener('click', () => {
+   result.innerHTML = resultsHTML;
+  });
+ }, 5000);
+
 }
+
  function switchAuth(mode){
  document.getElementById('signupForm').classList.toggle('active',mode==='signup');
  document.getElementById('loginForm').classList.toggle('active',mode==='login');
