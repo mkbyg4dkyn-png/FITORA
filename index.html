@@ -1044,7 +1044,7 @@ function dietNext(){
   return;
  }
 
- alert('Great! Your answers have been saved. Next question coming up!');
+generateDiet();
 }
 // FITORA AI NUTRITION PLANNER
 function generateDiet(){
@@ -1058,23 +1058,104 @@ function generateDiet(){
 
  const result = document.getElementById('dietResult');
 
- const meals = [
-  {
-   name: "Breakfast",
-   food: "Eggs, wholegrain toast and fruit"
-  },
-  {
-   name: "Lunch",
-   food: "Grilled chicken, rice and vegetables"
-  },
-  {
-   name: "Dinner",
-   food: "Fish, potatoes and a fresh salad"
-  },
-  {
-   name: "Snack",
-   food: "Yoghurt, nuts or fresh fruit"
-  }
+const meals = [
+  // BREAKFAST
+  { name: "Breakfast 1", food: "Scrambled eggs, wholegrain toast and fruit" },
+  { name: "Breakfast 2", food: "Greek yoghurt, oats, banana and honey" },
+  { name: "Breakfast 3", food: "Cheese sandwich and milk" },
+  { name: "Breakfast 4", food: "Foul medames, baladi bread and tomatoes" },
+  { name: "Breakfast 5", food: "Oatmeal with dates and milk" },
+  { name: "Breakfast 6", food: "Boiled eggs, cucumber and toast" },
+  { name: "Breakfast 7", food: "Labneh sandwich with olives and fruit" },
+  { name: "Breakfast 8", food: "Banana pancakes with yoghurt" },
+  { name: "Breakfast 9", food: "Peanut butter toast and a banana" },
+  { name: "Breakfast 10", food: "Cottage cheese, tomatoes and bread" },
+  { name: "Breakfast 11", food: "Avocado and egg toast" },
+  { name: "Breakfast 12", food: "Homemade cheese omelette and fruit" },
+
+  // LUNCH
+  { name: "Lunch 1", food: "Grilled chicken, rice and vegetables" },
+  { name: "Lunch 2", food: "Tuna sandwich with cucumber and tomatoes" },
+  { name: "Lunch 3", food: "Lentil soup, bread and a side salad" },
+  { name: "Lunch 4", food: "Egyptian koshari with tomato sauce" },
+  { name: "Lunch 5", food: "Grilled kofta, rice and vegetables" },
+  { name: "Lunch 6", food: "Chicken shawarma wrap with salad" },
+  { name: "Lunch 7", food: "Baked fish, potatoes and salad" },
+  { name: "Lunch 8", food: "Pasta with tomato sauce and chicken" },
+  { name: "Lunch 9", food: "Homemade chicken fajita wrap" },
+  { name: "Lunch 10", food: "Grilled salmon with rice and broccoli" },
+  { name: "Lunch 11", food: "Bean and vegetable rice bowl" },
+  { name: "Lunch 12", food: "Chicken and vegetable couscous" },
+
+  // DINNER
+  { name: "Dinner 1", food: "Fish, potatoes and fresh salad" },
+  { name: "Dinner 2", food: "Chicken pasta with vegetables" },
+  { name: "Dinner 3", food: "Beans, rice and cooked vegetables" },
+  { name: "Dinner 4", food: "Egg and cheese sandwich with vegetables" },
+  { name: "Dinner 5", food: "Homemade chicken soup and bread" },
+  { name: "Dinner 6", food: "Grilled vegetables with rice and yoghurt" },
+  { name: "Dinner 7", food: "Baked potatoes with tuna and salad" },
+  { name: "Dinner 8", food: "Homemade meatballs with pasta" },
+  { name: "Dinner 9", food: "Chicken and vegetable stir-fry with rice" },
+  { name: "Dinner 10", food: "Homemade lentil and vegetable stew" },
+  { name: "Dinner 11", food: "Grilled halloumi with pita and salad" },
+  { name: "Dinner 12", food: "Baked chicken with sweet potatoes" },
+
+  // SNACKS
+  { name: "Snack 1", food: "Apple slices and peanut butter" },
+  { name: "Snack 2", food: "Yoghurt and fresh fruit" },
+  { name: "Snack 3", food: "Cheese sandwich" },
+  { name: "Snack 4", food: "Dates and milk" },
+  { name: "Snack 5", food: "Banana and nuts" },
+  { name: "Snack 6", food: "Hummus with cucumber and carrots" },
+  { name: "Snack 7", food: "Popcorn and fruit" },
+  { name: "Snack 8", food: "Toast with avocado" },
+  { name: "Snack 9", food: "Smoothie made with milk and fruit" },
+  { name: "Snack 10", food: "Yoghurt with granola" },
+  { name: "Snack 11", food: "Boiled egg and crackers" },
+  { name: "Snack 12", food: "Homemade banana bread and milk" }
+];
+
+  // MORE BREAKFAST IDEAS
+  { name: "Breakfast 13", food: "Shakshuka with bread" },
+  { name: "Breakfast 14", food: "Overnight oats with strawberries" },
+  { name: "Breakfast 15", food: "Turkey and cheese sandwich" },
+  { name: "Breakfast 16", food: "French toast with fresh fruit" },
+  { name: "Breakfast 17", food: "Yoghurt bowl with nuts and dates" },
+  { name: "Breakfast 18", food: "Egg and avocado wrap" },
+  { name: "Breakfast 19", food: "Homemade spinach and cheese pastry" },
+  { name: "Breakfast 20", food: "Milk smoothie with banana and oats" },
+
+  // MORE LUNCH IDEAS
+  { name: "Lunch 13", food: "Beef kofta with pita and tahini" },
+  { name: "Lunch 14", food: "Chicken pesto pasta with vegetables" },
+  { name: "Lunch 15", food: "Homemade beef burger with potato wedges" },
+  { name: "Lunch 16", food: "Baked macaroni with minced meat" },
+  { name: "Lunch 17", food: "Grilled chicken Caesar-style wrap" },
+  { name: "Lunch 18", food: "Stuffed peppers with rice and meat" },
+  { name: "Lunch 19", food: "Shrimp rice bowl with vegetables" },
+  { name: "Lunch 20", food: "Falafel sandwich with tahini and salad" },
+
+  // MORE DINNER IDEAS
+  { name: "Dinner 13", food: "Homemade vegetable pizza with cheese" },
+  { name: "Dinner 14", food: "Chicken biryani with yoghurt" },
+  { name: "Dinner 15", food: "Beef and vegetable noodles" },
+  { name: "Dinner 16", food: "Baked salmon with couscous" },
+  { name: "Dinner 17", food: "Egyptian molokhia with chicken and rice" },
+  { name: "Dinner 18", food: "Stuffed courgettes with tomato sauce" },
+  { name: "Dinner 19", food: "Homemade chicken quesadilla" },
+  { name: "Dinner 20", food: "Lentil curry with rice" },
+
+  // MORE SNACK IDEAS
+  { name: "Snack 13", food: "Strawberries with yoghurt" },
+  { name: "Snack 14", food: "Homemade cheese and spinach toastie" },
+  { name: "Snack 15", food: "Mango smoothie with milk" },
+  { name: "Snack 16", food: "Pita bread with hummus" },
+  { name: "Snack 17", food: "Corn on the cob" },
+  { name: "Snack 18", food: "Homemade fruit salad" },
+  { name: "Snack 19", food: "Crackers with cheese" },
+  { name: "Snack 20", food: "Oat and banana muffins" }
+
  ];
 
  result.innerHTML = `
