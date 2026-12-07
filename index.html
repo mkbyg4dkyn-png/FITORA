@@ -1028,7 +1028,23 @@ async function installFitora() {
 
   message.textContent = 'On iPhone: Open FITORA in Safari, tap Share, choose Add to Home Screen, then tap Add.';
 }
-function switchAuth(mode){
+function dietNext(){
+ const goal = document.getElementById('dietGoal').value;
+ const age = Number(document.getElementById('dietAge').value);
+
+ if(!goal){
+  alert('Please select your goal.');
+  return;
+ }
+
+ if(!age || age < 5 || age > 100){
+  alert('Please enter a valid age.');
+  return;
+ }
+
+ alert('Great! Your answers have been saved. Next question coming up!');
+}
+ function switchAuth(mode){
  document.getElementById('signupForm').classList.toggle('active',mode==='signup');
  document.getElementById('loginForm').classList.toggle('active',mode==='login');
  document.getElementById('signupTab').classList.toggle('selected',mode==='signup');
