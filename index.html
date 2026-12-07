@@ -1044,6 +1044,26 @@ function dietNext(){
 
  alert('Great! Your answers have been saved. Next question coming up!');
 }
+// FITORA AI NUTRITION PLANNER
+function generateDiet(){
+
+ const goal = document.getElementById('dietGoal').value;
+
+ if(!goal){
+  alert('Please select your nutrition goal first.');
+  return;
+ }
+
+ const result = document.getElementById('dietResult');
+
+ result.innerHTML = `
+  <div class="card">
+   <div class="eyebrow">✦ FITORA NUTRITION</div>
+   <h2>Preparing your suggestions...</h2>
+   <p>FITORA is organising healthy meal ideas for you.</p>
+  </div>
+ `;
+}
  function switchAuth(mode){
  document.getElementById('signupForm').classList.toggle('active',mode==='signup');
  document.getElementById('loginForm').classList.toggle('active',mode==='login');
