@@ -586,6 +586,39 @@ footer {
   color: #aaa;
   line-height: 1.5;
 }
+/* FITORA TAB TRANSITIONS */
+.page-enter {
+  animation: fitoraPageEnter .45s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes fitoraPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+/* FITORA PREMIUM MENU ANIMATION */
+.menu-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px) scale(.97);
+  transition:
+    opacity .3s ease,
+    transform .3s cubic-bezier(.22,1,.36,1),
+    visibility .3s ease;
+}
+
+.menu-panel.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
 </style>
 </head>
 
@@ -1031,17 +1064,35 @@ function signOut(){
  switchAuth('signup');
 }
 
+
 function toggleMenu(){
- document.getElementById('menuPanel').classList.toggle('open');
+ const menu = document.getElementById('menuPanel');
+ menu.classList.toggle('open');
 }
 
+
+
 function navigate(id){
- document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
- document.getElementById(id).classList.add('active');
+ const pages = document.querySelectorAll('.page');
+
+ pages.forEach(page => {
+  page.classList.remove('active');
+  page.classList.remove('page-enter');
+ });
+
+ const target = document.getElementById(id);
+ if (!target) return;
+
+ target.classList.add('active');
+
+ void target.offsetWidth;
+ target.classList.add('page-enter');
+
  document.getElementById('menuPanel').classList.remove('open');
  update();
  window.scrollTo({top:0,behavior:'smooth'});
 }
+
 
 function renderExercises(list){
  const getPhoto=(name)=>{
