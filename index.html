@@ -288,7 +288,7 @@ footer{text-align:center;padding:30px;color:#827795;font-size:11px;letter-spacin
   <div class="stats">
    <div class="stat"><strong id="profileWorkouts">0</strong><span class="small">Workouts</span></div>
    <div class="stat"><strong id="profileMinutes">0</strong><span class="small">Minutes</span></div>
-  </div>
+  </div> </div>
  </div>
  <div class="card"><h3>About FITORA</h3><p>Your personal fitness companion. Train at your pace and build healthy habits.</p></div>
  <button class="secondary" onclick="signOut()">Sign out</button>
@@ -568,8 +568,7 @@ async function generateDaily(){
  const prompt = `Create a safe ${duration}-minute ${type} workout session for FITORA. Include a gentle warm-up, a short list of exercises with clear instructions and beginner-friendly repetitions or time, rest breaks and a cool-down. Make it suitable for a general audience, offer easier alternatives, avoid extreme intensity and tell the user to stop if they feel pain, dizziness or unwell. No weight-loss or calorie advice. Use plain text.`;
 
  try {
-  const reply = await askFitoraAI(prompt);
-  result.innerHTML = "";
+  const reply = await askFitoraAI(prompt);  result.innerHTML = "";
   const card = document.createElement("div");
   card.className = "card";
   const eyebrow = document.createElement("div");
