@@ -1,783 +1,164 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta name="google-site-verification" content="yp2e4AAv-MgOWGJ8s0PeT5PXreYow2jfc1-l5eZ33xw" />
+<meta name="google-site-verification" content="yp2e4AAv-MgOWGJ8s0PeT5PXreYow2jfc1-l5eZ33xw">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090914">
 <title>FITORA</title>
+
 <style>
- /* FITORA RED & BLACK THEME */
-:root{
- --red:#ff2638;
- --black:#080808;
-}
-body{background:var(--black);color:white}
-header{background:#101010ee;border-bottom:1px solid #70202a}
-.logo,.auth-logo{color:var(--red)}
-.tag,.eyebrow{color:#ff6875}
-h1{background:linear-gradient(90deg,#fff,#ff2638);-webkit-background-clip:text;color:transparent}
-h2,.day h3{color:#ff5260}
-button{background:linear-gradient(100deg,#ff2638,#a80018);color:white}
-.secondary{background:#222;border:1px solid #a52a38}
-.card{background:linear-gradient(145deg,#1d1d1d,#101010);border:1px solid #4a2529}
-.hero{background:linear-gradient(140deg,#421018,#171010)}
-.stat{background:#171717;border:1px solid #4a2529}
-.stat strong{color:#ff3548}
-.exercise{background:#191919;border:1px solid #482329}
-.day{background:#141414;border:1px solid #482329}
-.badge{background:#a8172a;color:white}
-input,select{background:#171717;border:1px solid #63303a;color:white}
-#authScreen{background:radial-gradient(ellipse at top,#47121b,#080808 68%)}
-.auth-card{background:#151515;border:1px solid #63212c}
+:root{--red:#ff2638;--black:#080808}
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#090914;
- color:white;
- font-family:Arial,sans-serif;
-}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#251014 0%,#080808 48%);color:white;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.1px}
 button,input,select{font:inherit}
-button{
- cursor:pointer;
- border:0;
- border-radius:12px;
- padding:13px 17px;
- color:white;
- font-weight:bold;
- background:linear-gradient(100deg,#a855f7,#2563eb);
-}
-button:active{transform:scale(.98)}
-input,select{
- width:100%;
- padding:14px;
- margin:8px 0 18px;
- border-radius:11px;
- border:1px solid #51416f;
- background:#171329;
- color:white;
- outline:none;
-}
-label{display:block;color:#ddd3f7;font-size:14px;font-weight:bold}
+button{cursor:pointer;border:0;border-radius:14px;padding:13px 17px;color:white;font-weight:bold;background:linear-gradient(100deg,#ff2638,#a80018);box-shadow:0 5px 18px #ff26381f;transition:.2s}
+button:hover{filter:brightness(1.12);box-shadow:0 7px 22px #ff263833}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.6;cursor:wait}
+input,select{width:100%;padding:15px;margin:8px 0 18px;border-radius:13px;border:1px solid #303030;background:#111;color:white;outline:none}
+input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff26381a}
+label{display:block;color:#ddd;font-size:14px;font-weight:bold}
 p{color:#c5c1d6;line-height:1.55}
-h1{
- font-size:34px;
- background:linear-gradient(90deg,#c084fc,#38bdf8,#fb923c);
- -webkit-background-clip:text;
- color:transparent;
-}
-h2{color:#d6c4ff}
-header{
- position:sticky;
- top:0;
- z-index:50;
- padding:15px 19px;
- background:#151326ee;
- backdrop-filter:blur(15px);
- border-bottom:1px solid #49346b;
- display:flex;
- align-items:center;
- justify-content:space-between;
-}
-.logo{font-size:27px;font-weight:900;color:#c084fc;letter-spacing:3px}
-.tag,.eyebrow{font-size:11px;color:#bba3ed;letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.08;letter-spacing:-1.5px;background:linear-gradient(90deg,#fff,#ff2638);-webkit-background-clip:text;color:transparent;text-shadow:0 0 12px #ff263840}
+h2,.day h3{color:#ff5260;letter-spacing:-.4px}
+header{position:sticky;top:0;z-index:50;padding:15px 19px;background:#101010ee;backdrop-filter:blur(22px);border-bottom:1px solid #ff263833;box-shadow:0 8px 35px #0005;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:27px;font-weight:950;color:var(--red);letter-spacing:4px;text-shadow:0 0 18px #ff263840}
+.tag,.eyebrow{font-size:11px;color:#ff6875;letter-spacing:2px;font-weight:bold}
 .menu-button{font-size:22px;padding:10px 15px}
-.menu-panel{
- display:none;
- position:absolute;
- top:75px;
- right:14px;
- width:220px;
- padding:10px;
- background:#211a38;
- border:1px solid #70539b;
- border-radius:16px;
- box-shadow:0 15px 40px #0009;
-}
-.menu-panel.open{display:block}
-.menu-panel button{
- width:100%;
- text-align:left;
- margin:4px 0;
- background:transparent;
- border:1px solid transparent;
-}
-.menu-panel button:hover{background:#3b2c5b;border-color:#7152a0}
-main{max-width:760px;margin:auto;padding:20px}
+.menu-panel{display:block;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-12px) scale(.97);transition:.3s;position:absolute;top:75px;right:14px;width:220px;padding:10px;background:#121212f7;border:1px solid #ff263840;border-radius:16px;box-shadow:0 15px 40px #0009}
+.menu-panel.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.menu-panel button{width:100%;text-align:left;margin:4px 0;background:transparent;box-shadow:none;border:1px solid transparent}
+.menu-panel button:hover{background:#351319;border-color:#70202a}
+main{max-width:820px;margin:auto;padding:20px}
 .page{display:none}
 .page.active{display:block}
-.card{
- background:linear-gradient(140deg,#292044,#142b48);
- border:1px solid #59447d;
- border-radius:18px;
- padding:18px;
- margin:15px 0;
-}
-.hero{padding:24px;background:linear-gradient(140deg,#39235c,#123b59)}
+.page-enter{animation:fitoraPageEnter .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes fitoraPageEnter{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid #ffffff17;border-radius:22px;padding:22px;margin:15px 0;box-shadow:0 12px 35px #0004;transition:.25s}
+.hero{background:radial-gradient(circle at top right,#ff26382b,transparent 55%),linear-gradient(145deg,#211114,#101010);border:1px solid #ff263840}
 .primary{width:100%;margin-top:10px}
-.secondary{background:#30234b;border:1px solid #7554a1}
-.small{font-size:12px;color:#bdb4d0}
+.secondary{background:#191919;border:1px solid #ff26384d;box-shadow:none}
+.small{font-size:12px;color:#aaa}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{
- padding:18px;
- background:#201a35;
- border:1px solid #59447d;
- border-radius:15px;
-}
-.stat strong{display:block;font-size:27px;color:#c084fc}
+.stat{padding:18px;background:linear-gradient(145deg,#191919,#101010);border:1px solid #ffffff17;border-radius:18px}
+.stat strong{display:block;font-size:27px;color:#ff3548}
 .stat span{display:block;margin-top:5px}
-.exercise{
- background:#201c35;
- border:1px solid #554275;
- border-radius:14px;
- padding:14px;
- margin:12px 0;
-}
+.exercise{background:#191919;border:1px solid #ffffff17;border-radius:17px;padding:14px;margin:12px 0;animation:cardAppear .6s ease both;transition:.3s}
+.exercise:hover{transform:translateY(-5px);box-shadow:0 0 18px #ff26384d}
 .exercise strong{display:block;color:white;margin-bottom:7px}
 .exercise span{display:block;color:#bdb4d0;font-size:13px}
-.day{background:#17152b;border:1px solid #51416f;border-radius:15px;padding:15px;margin:14px 0}
-.day h3{color:#c4b5fd}
-.badge{
- display:inline-block;
- background:#59358a;
- padding:5px 9px;
- border-radius:20px;
- font-size:10px;
-}
-#authScreen{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:22px;
- background:radial-gradient(ellipse at top,#302052,#090914 65%);
-}
-.auth-card{
- width:100%;
- max-width:440px;
- background:#171329;
- border:1px solid #604786;
- border-radius:24px;
- padding:25px;
- box-shadow:0 20px 70px #0008;
-}
-.auth-logo{
- font-size:38px;
- font-weight:900;
- letter-spacing:5px;
- color:#c084fc;
- text-align:center;
- margin-bottom:8px;
-}
+.day{background:#141414;border:1px solid #ffffff17;border-radius:17px;padding:15px;margin:14px 0}
+.badge{display:inline-block;background:#a8172a;color:white;padding:6px 11px;border-radius:20px;font-size:10px;letter-spacing:1px}
+#authScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at top,#47121b,#080808 68%)}
+.auth-card{width:100%;max-width:440px;background:linear-gradient(145deg,#191919,#0d0d0d);border:1px solid #ff26383b;border-radius:24px;padding:25px;box-shadow:0 25px 80px #0009}
+.auth-logo{font-size:38px;font-weight:900;letter-spacing:5px;color:var(--red);text-align:center;margin-bottom:8px}
 .auth-sub{text-align:center;color:#bdb4d0}
 .auth-tabs{display:flex;gap:8px;margin:22px 0}
 .auth-tabs button{flex:1;background:#302747}
-.auth-tabs button.selected{background:linear-gradient(100deg,#a855f7,#2563eb)}
+.auth-tabs button.selected{background:linear-gradient(100deg,#ff2638,#a80018)}
 .auth-form{display:none}
 .auth-form.active{display:block}
-.notice{
- font-size:11px;
- color:#a99cbd;
- line-height:1.5;
- margin-top:14px;
-}
+.notice{font-size:11px;color:#a99cbd;line-height:1.5;margin-top:14px}
 .hidden{display:none!important}
-footer{text-align:center;padding:30px;color:#827795;font-size:11px}
-@media(min-width:650px){
- main{padding:28px}
- .menu-panel{right:20px}
-}
- /* FINAL RED THEME */
-body{background:#080808;color:white}
-header{background:#101010ee;border-color:#70202a}
-.logo,.auth-logo{color:#ff2638}
-.tag,.eyebrow{color:#ff6875}
-h1{background:linear-gradient(90deg,#fff,#ff2638);-webkit-background-clip:text;color:transparent}
-h2,.day h3{color:#ff5260}
-button{background:linear-gradient(100deg,#ff2638,#a80018)}
-.card{background:linear-gradient(145deg,#1d1d1d,#101010);border-color:#4a2529}
-.hero{background:linear-gradient(140deg,#421018,#171010)}
-.stat,.exercise,.day,.auth-card{background:#171717;border-color:#4a2529}
-.stat strong{color:#ff3548}
-.badge{background:#a8172a;color:white}
-input,select{background:#171717;border-color:#63303a;color:white}
-#authScreen{background:radial-gradient(ellipse at top,#47121b,#080808 68%)}
-.secondary{background:#222;border-color:#a52a38}
- 
-/* FITORA EXERCISE PHOTO CARDS */
-.exercise-photo-card{
- padding:0;
- overflow:hidden;
- border-radius:14px;
-}
-.exercise-image{
- display:block;
- width:100%;
- height:190px;
- object-fit:cover;
- background:#222;
-}
-.exercise-content{
- padding:15px;
-}
-.exercise-content strong{
- font-size:18px;
- margin-bottom:8px;
-}
-.exercise-sets{
- margin-top:9px;
- color:#ff6875!important;
- font-weight:bold;
-}
-.video-link{
- display:inline-block;
- margin-top:13px;
- padding:10px 14px;
- background:#b90020;
- color:white;
- text-decoration:none;
- border-radius:9px;
- font-size:13px;
- font-weight:bold;
-}
-.video-link:hover{
- background:#ff2638;
-}
-
-/* FITORA 3.0 ANIMATIONS */
-/* FITORA AI THINKING ANIMATION */
-.thinking-dot{
- color:#ff2638;
- display:inline-block;
- animation:thinkingPulse 1s infinite alternate;
-}
-
-.thinking-dot:nth-child(2){
- animation-delay:.3s;
-}
-
-.thinking-dot:nth-child(3){
- animation-delay:.6s;
-}
-
-@keyframes thinkingPulse{
- from{opacity:.2;transform:scale(.7)}
- to{opacity:1;transform:scale(1.3)}
-}
-
-@keyframes spin{
- to{transform:rotate(360deg)}
-}
-
-button:disabled{
- opacity:.7;
- cursor:wait;
-}
- html {
-  scroll-behavior: smooth;
-}
-
-/* Smooth workout card entrance */
-.exercise {
-  animation: cardAppear 0.6s ease both;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.exercise:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 0 18px rgba(255, 38, 56, 0.3);
-}
-
-/* Smooth button effects */
-button,
-.video-link {
-  transition: transform 0.2s ease, background 0.3s ease;
-}
-
-button:active,
-.video-link:active {
-  transform: scale(0.96);
-}
-
-/* Fade-in animation */
-@keyframes cardAppear {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Glowing FITORA theme */
-h1, h2 {
-  text-shadow: 0 0 12px rgba(255, 38, 56, 0.25);
-}
-
-/* FITORA PREMIUM LOADING SCREEN */
-#fitoraLoader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at center, #301016, #080808 70%);
-  animation: loaderFadeOut 0.8s ease 2.5s forwards;
-}
-
-.loader-content {
-  width: 85%;
-  max-width: 350px;
-  text-align: center;
-  animation: loaderAppear 0.8s ease both;
-}
-
-.loader-logo {
-  font-size: 48px;
-  font-weight: 900;
-  letter-spacing: 8px;
-  color: #ff2638;
-  text-shadow: 0 0 15px #ff2638, 0 0 35px #a80018;
-  animation: logoPulse 1.5s ease-in-out infinite alternate;
-}
-
-.loader-content p {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #ff8993;
-  margin: 15px 0 25px;
-}
-
-.loader-bar {
-  height: 5px;
-  background: #35151a;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-bottom: 16px;
-}
-
-.loader-progress {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, #a80018, #ff2638);
-  border-radius: 20px;
-  animation: loadingProgress 2.5s ease forwards;
-}
-
-.loader-content span {
-  color: #aaa;
-  font-size: 9px;
-  letter-spacing: 3px;
-}
-
-@keyframes loadingProgress {
-  to { width: 100%; }
-}
-
-@keyframes logoPulse {
-  to { transform: scale(1.06); }
-}
-
-@keyframes loaderAppear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes loaderFadeOut {
-  to {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
-/* FITORA MENU INTRO ARROW */
-#menuHint {
-  position: absolute;
-  top: 78px;
-  right: 12px;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  color: #ff5260;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-shadow: 0 0 10px #ff2638;
-  animation: hintFade 5s ease forwards;
-  pointer-events: none;
-}
-
-.hint-arrow {
-  font-size: 35px;
-  animation: arrowBounce 0.7s infinite alternate;
-}
-
-@keyframes arrowBounce {
-  from { transform: translateY(-4px); }
-  to { transform: translateY(5px); }
-}
-
-@keyframes hintFade {
-  0%, 75% { opacity: 1; }
-  100% { opacity: 0; visibility: hidden; }
-}
- /* FITORA PREMIUM DESIGN UPGRADE */
-:root {
-  --red: #ff2638;
-  --premium-bg: #080808;
-  --premium-card: #141414;
-  --premium-border: rgba(255,255,255,0.09);
-}
-
-body {
-  background:
-    radial-gradient(ellipse at 50% 0%, #251014 0%, #080808 48%);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  letter-spacing: 0.1px;
-}
-
-header {
-  background: rgba(10,10,10,0.88);
-  backdrop-filter: blur(22px);
-  border-bottom: 1px solid rgba(255,38,56,0.2);
-  box-shadow: 0 8px 35px rgba(0,0,0,0.3);
-}
-
-.logo {
-  letter-spacing: 4px;
-  font-weight: 950;
-  text-shadow: 0 0 18px rgba(255,38,56,0.25);
-}
-
-main {
-  max-width: 820px;
-}
-
-h1 {
-  font-size: clamp(34px, 8vw, 48px);
-  line-height: 1.08;
-  letter-spacing: -1.5px;
-}
-
-h2 {
-  letter-spacing: -0.4px;
-}
-
-.card {
-  background: linear-gradient(145deg,#191919,#101010);
-  border: 1px solid var(--premium-border);
-  border-radius: 22px;
-  padding: 22px;
-  box-shadow: 0 12px 35px rgba(0,0,0,0.22);
-  transition: transform .25s ease, border-color .25s ease;
-}
-
-.hero {
-  background:
-    radial-gradient(circle at top right,rgba(255,38,56,.17),transparent 55%),
-    linear-gradient(145deg,#211114,#101010);
-  border: 1px solid rgba(255,38,56,.25);
-}
-
-.stat {
-  background: linear-gradient(145deg,#191919,#101010);
-  border: 1px solid var(--premium-border);
-  border-radius: 18px;
-}
-
-button {
-  border-radius: 14px;
-  letter-spacing: .2px;
-  box-shadow: 0 5px 18px rgba(255,38,56,.12);
-  transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
-}
-
-button:hover {
-  filter: brightness(1.12);
-  box-shadow: 0 7px 22px rgba(255,38,56,.2);
-}
-
-.secondary {
-  background: #191919;
-  border: 1px solid rgba(255,38,56,.3);
-  box-shadow: none;
-}
-
-input, select {
-  background: #111;
-  border: 1px solid #303030;
-  border-radius: 13px;
-  padding: 15px;
-}
-
-input:focus, select:focus {
-  border-color: var(--red);
-  box-shadow: 0 0 0 3px rgba(255,38,56,.1);
-}
-
-.exercise, .day {
-  border-radius: 17px;
-  border: 1px solid var(--premium-border);
-}
-
-.badge {
-  letter-spacing: 1px;
-  padding: 6px 11px;
-}
-
-.menu-panel {
-  background: rgba(18,18,18,.97);
-  border: 1px solid rgba(255,38,56,.25);
-  backdrop-filter: blur(20px);
-}
-
-.auth-card {
-  background: linear-gradient(145deg,#191919,#0d0d0d);
-  border: 1px solid rgba(255,38,56,.22);
-  box-shadow: 0 25px 80px rgba(0,0,0,.6);
-}
-
-footer {
-  letter-spacing: 2px;
-}
- /* FITORA AI COACH DESIGN */
-.coach-intro {
-  padding: 5px 0 20px;
-}
-
-.coach-intro h2 {
-  font-size: 25px;
-  margin: 10px 0;
-}
-
-.coach-intro p {
-  line-height: 1.6;
-  color: #aaa;
-}
-
-.coach-field-label {
-  display: block;
-  margin: 20px 0 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #ff2638;
-  letter-spacing: .5px;
-}
-
-.coach-note {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin-top: 18px;
-  padding: 12px;
-  background: rgba(255,38,56,.07);
-  border: 1px solid rgba(255,38,56,.18);
-  border-radius: 12px;
-}
-
-.coach-note p {
-  margin: 0;
-  color: #aaa;
-  line-height: 1.5;
-}
-/* FITORA TAB TRANSITIONS */
-.page-enter {
-  animation: fitoraPageEnter .45s cubic-bezier(.22,1,.36,1) both;
-}
-
-@keyframes fitoraPageEnter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-    filter: blur(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-/* FITORA PREMIUM MENU ANIMATION */
-.menu-panel {
-  display: block;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(-12px) scale(.97);
-  transition:
-    opacity .3s ease,
-    transform .3s cubic-bezier(.22,1,.36,1),
-    visibility .3s ease;
-}
-
-.menu-panel.open {
-  display: block;
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0) scale(1);
-}
-
-@keyframes fitoraPulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.7;
-    filter: drop-shadow(0 0 5px #9b6cff);
-  }
-  50% {
-    transform: scale(1.2);
-    opacity: 1;
-    filter: drop-shadow(0 0 18px #a875ff);
-  }
-}
-
-@keyframes fitoraLoading {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-/* FITORA LIVE AI FEATURES */
-.ai-output {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.75;
-  color: #e8e8e8;
-  font-size: 14px;
-}
-
-.ai-chat {
-  margin-top: 18px;
-}
-
-.ai-chat-messages {
-  max-height: 380px;
-  overflow-y: auto;
-  padding: 12px;
-  background: #101010;
-  border: 1px solid #382326;
-  border-radius: 14px;
-  margin: 15px 0;
-}
-
-.ai-message {
-  padding: 12px;
-  margin: 9px 0;
-  border-radius: 12px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.6;
-  font-size: 14px;
-}
-
-.ai-user {
-  background: #351319;
-  border: 1px solid #70202a;
-  margin-left: 20px;
-}
-
-.ai-assistant {
-  background: #1b1b1b;
-  border: 1px solid #393939;
-  margin-right: 20px;
-}
-
-.ai-chat-input {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.ai-chat-input input {
-  flex: 1;
-  min-width: 0;
-  margin: 8px 0;
-}
-
-.ai-chat-input button {
-  margin: 8px 0;
-  padding: 13px 15px;
-}
+footer{text-align:center;padding:30px;color:#827795;font-size:11px;letter-spacing:2px}
+.coach-intro{padding:5px 0 20px}
+.coach-intro h2{font-size:25px;margin:10px 0}
+.coach-field-label{display:block;margin:20px 0 8px;font-size:13px;font-weight:700;color:#ff2638;letter-spacing:.5px}
+.coach-note{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px;background:#ff263812;border:1px solid #ff26382e;border-radius:12px}
+.coach-note p{margin:0;color:#aaa}
+.exercise-photo-card{padding:0;overflow:hidden;border-radius:14px}
+.exercise-image{display:block;width:100%;height:190px;object-fit:cover;background:#222}
+.exercise-content{padding:15px}
+.exercise-content strong{font-size:18px}
+.exercise-sets{margin-top:9px;color:#ff6875!important;font-weight:bold}
+.video-link{display:inline-block;margin-top:13px;padding:10px 14px;background:#b90020;color:white;text-decoration:none;border-radius:9px;font-size:13px;font-weight:bold}
+.ai-output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;color:#e8e8e8;font-size:14px}
+.ai-chat{margin-top:22px}
+.ai-chat-messages{max-height:380px;overflow-y:auto;padding:12px;background:#101010;border:1px solid #382326;border-radius:14px;margin:15px 0}
+.ai-message{padding:12px;margin:9px 0;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:14px}
+.ai-user{background:#351319;border:1px solid #70202a;margin-left:20px}
+.ai-assistant{background:#1b1b1b;border:1px solid #393939;margin-right:20px}
+.ai-chat-input{display:flex;gap:8px;align-items:center}
+.ai-chat-input input{flex:1;min-width:0;margin:8px 0}
+.ai-chat-input button{margin:8px 0;padding:13px 15px}
+.thinking-dot{color:#ff2638;display:inline-block;animation:thinkingPulse 1s infinite alternate}
+.thinking-dot:nth-child(2){animation-delay:.3s}
+.thinking-dot:nth-child(3){animation-delay:.6s}
+@keyframes thinkingPulse{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes cardAppear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#fitoraLoader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#301016,#080808 70%);animation:loaderFadeOut .8s ease 2.5s forwards}
+.loader-content{width:85%;max-width:350px;text-align:center;animation:loaderAppear .8s ease both}
+.loader-logo{font-size:48px;font-weight:900;letter-spacing:8px;color:#ff2638;text-shadow:0 0 15px #ff2638,0 0 35px #a80018;animation:logoPulse 1.5s ease-in-out infinite alternate}
+.loader-content p{font-size:10px;letter-spacing:2px;color:#ff8993;margin:15px 0 25px}
+.loader-bar{height:5px;background:#35151a;border-radius:20px;overflow:hidden;margin-bottom:16px}
+.loader-progress{height:100%;width:0;background:linear-gradient(90deg,#a80018,#ff2638);animation:loadingProgress 2.5s ease forwards}
+.loader-content span{color:#aaa;font-size:9px;letter-spacing:3px}
+@keyframes loadingProgress{to{width:100%}}
+@keyframes logoPulse{to{transform:scale(1.06)}}
+@keyframes loaderAppear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes loaderFadeOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+#menuHint{position:absolute;top:78px;right:12px;z-index:100;display:flex;flex-direction:column;align-items:center;gap:5px;color:#ff5260;font-size:10px;font-weight:bold;letter-spacing:1px;text-shadow:0 0 10px #ff2638;animation:hintFade 5s ease forwards;pointer-events:none}
+.hint-arrow{font-size:35px;animation:arrowBounce .7s infinite alternate}
+@keyframes arrowBounce{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+@keyframes hintFade{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(min-width:650px){main{padding:28px}.menu-panel{right:20px}}
 </style>
 </head>
 
 <body>
 
-<!-- FITORA LOADING SCREEN -->
 <div id="fitoraLoader">
-  <div class="loader-content">
-    <div class="loader-logo">FITORA</div>
-    <p>YOUR FITNESS JOURNEY STARTS HERE</p>
-    <div class="loader-bar">
-      <div class="loader-progress"></div>
-    </div>
-    <span>GETTING THINGS READY...</span>
-  </div>
+ <div class="loader-content">
+  <div class="loader-logo">FITORA</div>
+  <p>YOUR FITNESS JOURNEY STARTS HERE</p>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+  <span>GETTING THINGS READY...</span>
+ </div>
 </div>
 
-<!-- SIGN UP / LOGIN -->
 <section id="authScreen">
  <div class="auth-card">
   <div class="auth-logo">FITORA</div>
   <p class="auth-sub">✦ YOUR PERSONAL FITNESS COMPANION</p>
   <h1 style="text-align:center">Start your journey.</h1>
   <p style="text-align:center">Build healthy habits. Move at your own pace. Become stronger.</p>
-
   <div class="auth-tabs">
    <button id="signupTab" class="selected" onclick="switchAuth('signup')">Sign Up</button>
    <button id="loginTab" onclick="switchAuth('login')">Log In</button>
   </div>
-
   <form id="signupForm" class="auth-form active">
    <label>Your name</label>
    <input id="signupName" type="text" placeholder="Enter your name" required maxlength="40">
-
    <label>Email address</label>
    <input id="signupEmail" type="email" placeholder="Enter your email" required>
-
    <label>Password</label>
    <input id="signupPassword" type="password" placeholder="Create a password" required minlength="6">
-
    <button class="primary" type="submit">Create my FITORA profile →</button>
   </form>
-
   <form id="loginForm" class="auth-form">
    <label>Email address</label>
    <input id="loginEmail" type="email" placeholder="Enter your email" required>
    <button class="primary" type="submit">Continue →</button>
   </form>
-
-  <p class="notice">
-   This version creates a profile on this device only. It does not provide secure online accounts, and passwords are never saved. Use a demo password, not a password you use elsewhere.
-  </p>
+  <p class="notice">This version creates a profile on this device only. It does not provide secure online accounts, and passwords are never saved. Use a demo password, not a password you use elsewhere.</p>
  </div>
 </section>
 
-<!-- MAIN APP -->
 <div id="app" class="hidden">
-
 <header>
  <div>
- <div class="logo">FITORA</div>
-<div class="tag">CREATED BY OMAR RASHID</div>
+  <div class="logo">FITORA</div>
+  <div class="tag">CREATED BY OMAR RASHID</div>
   <div class="tag">✦ AI FITNESS COACH</div>
  </div>
  <button class="menu-button" id="menuButton" onclick="toggleMenu()" aria-label="Open navigation menu">☰</button>
-<div id="menuHint">
-  <span class="hint-arrow">↑</span>
-  <span>START HERE · TAP THE MENU</span>
-</div>
+ <div id="menuHint"><span class="hint-arrow">↑</span><span>START HERE · TAP THE MENU</span></div>
  <div class="menu-panel" id="menuPanel">
   <button onclick="navigate('home')">⌂ &nbsp; Home</button>
- <button onclick="navigate('coach')">✦ &nbsp; AI Coach</button>
+  <button onclick="navigate('coach')">✦ &nbsp; AI Coach</button>
   <button onclick="navigate('diet')">🥗 &nbsp; Diet Planner</button>
   <button onclick="navigate('membership')">♛ &nbsp; Membership</button>
   <button onclick="navigate('plans')">▤ &nbsp; My Plan</button>
@@ -788,30 +169,27 @@ footer {
 </header>
 
 <main>
-
 <section id="home" class="page active">
  <p class="eyebrow">WELCOME TO YOUR FITNESS JOURNEY</p>
  <h1>Train smarter.<br>Become stronger.</h1>
  <p>Your fitness journey, organised around your goals.</p>
-
  <div class="card hero">
   <div class="eyebrow">FITORA PERSONAL COACH</div>
   <h2>Your personal fitness planner.</h2>
   <p>Create a weekly workout schedule and individual daily sessions.</p>
   <button class="primary" onclick="navigate('coach')">Build my workout plan →</button>
  </div>
-
  <h2>Your dashboard</h2>
-<div class="card" id="installCard">
+ <div class="card" id="installCard">
   <h3>📲 Install FITORA</h3>
   <p>Add FITORA to your Home Screen for quick access!</p>
   <button type="button" onclick="installFitora()">ADD TO HOME SCREEN</button>
   <p class="small" id="installMessage">Works on supported browsers.</p>
-</div> <div class="stats">
+ </div>
+ <div class="stats">
   <div class="stat"><strong id="workoutCount">0</strong><span class="small">Completed workouts</span></div>
   <div class="stat"><strong id="minuteCount">0</strong><span class="small">Training minutes</span></div>
  </div>
-
  <div class="card">
   <h3>Your latest plan</h3>
   <p id="latest">You haven't generated a plan yet.</p>
@@ -819,63 +197,44 @@ footer {
  </div>
 </section>
 
-
 <section id="coach" class="page">
  <p class="eyebrow">PERSONALISED FITNESS</p>
  <h1>Build your plan.</h1>
  <p>Tell FITORA about your training preferences.</p>
-
  <div class="card">
   <div class="coach-intro">
    <div class="eyebrow">✦ FITORA SMART COACH</div>
    <h2>Let's build your next level.</h2>
    <p class="small">Your goals. Your schedule. Your training preferences. FITORA brings them together into a personalised weekly workout plan.</p>
   </div>
-
   <label class="coach-field-label" for="goal">Main goal</label>
   <select id="goal">
-   <option>General fitness</option>
-   <option>Build strength</option>
-   <option>Improve endurance</option>
-   <option>Improve flexibility</option>
-   <option>Stay active</option>
+   <option>General fitness</option><option>Build strength</option><option>Improve endurance</option><option>Improve flexibility</option><option>Stay active</option>
   </select>
-
   <label class="coach-field-label" for="level">Experience</label>
-  <select id="level">
-   <option>Beginner</option>
-   <option>Intermediate</option>
-   <option>Advanced</option>
-  </select>
-
+  <select id="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
   <label class="coach-field-label" for="place">Where do you exercise?</label>
-  <select id="place">
-   <option>At home, no equipment</option>
-   <option>At home, with equipment</option>
-   <option>At the gym</option>
-  </select>
-
+  <select id="place"><option>At home, no equipment</option><option>At home, with equipment</option><option>At the gym</option></select>
   <label class="coach-field-label" for="days">Days per week</label>
-  <select id="days">
-   <option value="2">2 days</option>
-   <option value="3" selected>3 days</option>
-   <option value="4">4 days</option>
-   <option value="5">5 days</option>
-  </select>
-
+  <select id="days"><option value="2">2 days</option><option value="3" selected>3 days</option><option value="4">4 days</option><option value="5">5 days</option></select>
   <label class="coach-field-label" for="time">Time per workout</label>
-  <select id="time">
-   <option value="15">15 minutes</option>
-   <option value="20">20 minutes</option>
-   <option value="30">30 minutes</option>
-   <option value="45">45 minutes</option>
-  </select>
+  <select id="time"><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option></select>
+  <button class="primary" id="weeklyButton" onclick="generatePlan()">✦ Generate my weekly plan →</button>
+  <div class="coach-note"><span>ⓘ</span><p class="small">FITORA AI creates a workout plan using your preferences. Start gently, use good technique and take rest days.</p></div>
+ </div>
 
-  <button class="primary" onclick="generatePlan()">✦ Generate my weekly plan →</button>
-  <div class="coach-note">
-   <span>ⓘ</span>
-   <p class="small">FITORA currently uses a built-in workout planner. Live AI generation is not connected yet.</p>
+ <div class="card ai-chat">
+  <div class="eyebrow">✦ FITORA AI ASSISTANT</div>
+  <h2>Ask your fitness coach.</h2>
+  <p class="small">Ask questions about exercise, recovery, training techniques and healthy habits.</p>
+  <div id="chatMessages" class="ai-chat-messages">
+   <div class="ai-message ai-assistant">Hey! I'm your FITORA AI Coach. What would you like help with today? ❤️</div>
   </div>
+  <div class="ai-chat-input">
+   <input id="chatInput" type="text" placeholder="Ask FITORA anything..." maxlength="1000" onkeydown="if(event.key==='Enter')sendFitoraChat()">
+   <button id="chatSend" onclick="sendFitoraChat()">Send</button>
+  </div>
+  <p class="small">AI can make mistakes. For injuries, medical concerns or personal health advice, speak with a qualified professional.</p>
  </div>
 </section>
 
@@ -883,29 +242,22 @@ footer {
  <p class="eyebrow">FITORA NUTRITION</p>
  <h1>Diet Planner</h1>
  <p>Let's build a nutrition plan around your needs.</p>
-
  <div class="card">
   <h2>1. What's your main goal?</h2>
   <select id="dietGoal">
-   <option value="">Select your goal</option>
-   <option value="Build muscle">Build muscle</option>
-   <option value="Improve nutrition">Improve nutrition</option>
+   <option value="">Select your goal</option><option value="Build muscle">Build muscle</option><option value="Improve nutrition">Improve nutrition</option>
   </select>
-
   <h2>2. How old are you?</h2>
-  <input id="dietAge" type="number" min="5" max="100"
-   placeholder="Enter your age">
+  <input id="dietAge" type="number" min="5" max="100" placeholder="Enter your age">
  </div>
-<button class="primary" onclick="dietNext()">Continue →</button>
-
-<div id="dietResult"></div>
+ <button class="primary" onclick="dietNext()">Continue →</button>
+ <div id="dietResult"></div>
 </section>
+
 <section id="plans" class="page">
  <p class="eyebrow">YOUR PERSONAL PROGRAMME</p>
  <h1>My weekly plan</h1>
- <div id="weeklyResult" class="card">
-  <p>Your plan will appear here after generation.</p>
- </div>
+ <div id="weeklyResult" class="card"><p>Your plan will appear here after generation.</p></div>
  <button class="secondary" onclick="navigate('coach')">Create another plan</button>
 </section>
 
@@ -913,40 +265,23 @@ footer {
  <p class="eyebrow">DAILY TRAINING</p>
  <h1>Today's workout</h1>
  <p>Generate an individual training session.</p>
-
  <div class="card">
   <label>Choose your session</label>
-  <select id="dailyType">
-   <option>Full body</option>
-   <option>Upper body</option>
-   <option>Lower body</option>
-   <option>Cardio</option>
-   <option>Flexibility</option>
-   <option>Core</option>
-  </select>
-
+  <select id="dailyType"><option>Full body</option><option>Upper body</option><option>Lower body</option><option>Cardio</option><option>Flexibility</option><option>Core</option></select>
   <label>Session duration</label>
-  <select id="dailyTime">
-   <option value="15">15 minutes</option>
-   <option value="20">20 minutes</option>
-   <option value="30">30 minutes</option>
-  </select>
-
-  <button class="primary" onclick="generateDaily()">Generate today's workout →</button>
+  <select id="dailyTime"><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select>
+  <button class="primary" id="dailyButton" onclick="generateDaily()">Generate today's workout →</button>
  </div>
  <div id="dailyResult"></div>
 </section>
 
 <section id="library" class="page">
- <p class="eyebrow">EXPLORE EXERCISES</p>
- <h1>Exercise library</h1>
+ <p class="eyebrow">EXPLORE EXERCISES</p><h1>Exercise library</h1>
  <div class="card" id="libraryItems"></div>
 </section>
 
 <section id="profile" class="page">
- <p class="eyebrow">YOUR ACCOUNT</p>
- <h1>My profile</h1>
-
+ <p class="eyebrow">YOUR ACCOUNT</p><h1>My profile</h1>
  <div class="card">
   <h2 id="profileName">Welcome to FITORA</h2>
   <p id="profileEmail">Your fitness goals and activity.</p>
@@ -955,647 +290,580 @@ footer {
    <div class="stat"><strong id="profileMinutes">0</strong><span class="small">Minutes</span></div>
   </div>
  </div>
-
- <div class="card">
-  <h3>About FITORA</h3>
-  <p>Your personal fitness companion. Train at your pace and build healthy habits.</p>
- </div>
-
+ <div class="card"><h3>About FITORA</h3><p>Your personal fitness companion. Train at your pace and build healthy habits.</p></div>
  <button class="secondary" onclick="signOut()">Sign out</button>
 </section>
 
 <section id="membership" class="page">
- <p class="eyebrow">FITORA PLANS</p>
- <h1>Choose your membership.</h1>
+ <p class="eyebrow">FITORA PLANS</p><h1>Choose your membership.</h1>
  <p>Unlock more ways to reach your fitness goals.</p>
-
+ <div class="card"><h2>FREE</h2><h1>0 EGP</h1><p>Basic fitness features.</p></div>
+ <div class="card"><h2>PRO</h2><h1>20 EGP <span class="small">/ month</span></h1><p>More tools for your fitness journey.</p></div>
+ <div class="card"><h2>PREMIUM</h2><h1>50 EGP <span class="small">/ month</span></h1><p>The complete FITORA experience.</p></div>
  <div class="card">
-  <h2>FREE</h2>
-  <h1>0 EGP</h1>
-  <p>Basic fitness features.</p>
+  <h2>Compare memberships</h2><p>Find the right FITORA plan for your goals.</p>
+  <div style="overflow-x:auto">
+   <table style="width:100%;border-collapse:collapse;text-align:center;color:white">
+    <thead><tr style="border-bottom:1px solid #63303a"><th style="padding:12px">Features</th><th style="padding:12px">Free</th><th style="padding:12px">Pro</th><th style="padding:12px">Premium</th></tr></thead>
+    <tbody>
+     <tr><td style="padding:12px">Basic workouts</td><td>✓</td><td>✓</td><td>✓</td></tr>
+     <tr><td style="padding:12px">Weekly plans</td><td>✓</td><td>✓</td><td>✓</td></tr>
+     <tr><td style="padding:12px">Exercise library</td><td>✓</td><td>✓</td><td>✓</td></tr>
+     <tr><td style="padding:12px">Advanced plans</td><td>—</td><td>✓</td><td>✓</td></tr>
+     <tr><td style="padding:12px">Progress insights</td><td>—</td><td>✓</td><td>✓</td></tr>
+     <tr><td style="padding:12px">Priority support</td><td>—</td><td>—</td><td>✓</td></tr>
+    </tbody>
+   </table>
+  </div>
  </div>
-
- <div class="card">
-  <h2>PRO</h2>
-  <h1>20 EGP <span class="small">/ month</span></h1>
-  <p>More tools for your fitness journey.</p>
- </div>
-
- <div class="card">
-  <h2>PREMIUM</h2>
-  <h1>50 EGP <span class="small">/ month</span></h1>
-  <p>The complete FITORA experience.</p>
- </div>
-<div class="card">
- <h2>Compare memberships</h2>
- <p>Find the right FITORA plan for your goals.</p>
-
- <div style="overflow-x:auto">
-  <table style="width:100%;border-collapse:collapse;text-align:center;color:white">
-   <thead>
-    <tr style="border-bottom:1px solid #63303a">
-     <th style="padding:12px">Features</th>
-     <th style="padding:12px">Free</th>
-     <th style="padding:12px">Pro</th>
-     <th style="padding:12px">Premium</th>
-    </tr>
-   </thead>
-   <tbody>
-    <tr><td style="padding:12px">Basic workouts</td><td>✓</td><td>✓</td><td>✓</td></tr>
-    <tr><td style="padding:12px">Weekly plans</td><td>✓</td><td>✓</td><td>✓</td></tr>
-    <tr><td style="padding:12px">Exercise library</td><td>✓</td><td>✓</td><td>✓</td></tr>
-    <tr><td style="padding:12px">Advanced plans</td><td>—</td><td>✓</td><td>✓</td></tr>
-    <tr><td style="padding:12px">Progress insights</td><td>—</td><td>✓</td><td>✓</td></tr>
-    <tr><td style="padding:12px">Priority support</td><td>—</td><td>—</td><td>✓</td></tr>
-   </tbody>
-  </table>
- </div>
-</div>
+</section>
 </main>
 <footer>FITORA · TRAIN AT YOUR OWN PACE</footer>
 </div>
 
 <script>
-let workouts=Number(localStorage.getItem('fitoraWorkouts')||0);
-let minutes=Number(localStorage.getItem('fitoraMinutes')||0);
-let savedPlan=localStorage.getItem('fitoraPlan');
-const exercises = {
- full: [
-  ['Bodyweight squats','Leg strength','8–12 reps'],
-  ['Wall push-ups','Upper body','8–12 reps'],
-  ['Glute bridges','Hip strength','10 reps'],
-  ['Bird dogs','Core stability','8 each side'],
-  ['Marching in place','Cardio','2 minutes']
- ],
- upper: [
-  ['Wall push-ups','Upper body','8–12 reps'],
-  ['Arm circles','Shoulder mobility','30 seconds'],
-  ['Wall angels','Shoulder mobility','8 reps'],
-  ['Bird dogs','Core stability','8 each side'],
-  ['Standing arm raises','Shoulders','10 reps']
- ],
- lower: [
-  ['Bodyweight squats','Legs','8–12 reps'],
-  ['Glute bridges','Hips','10 reps'],
-  ['Calf raises','Lower legs','12 reps'],
-  ['Standing leg raises','Legs','8 each side'],
-  ['Reverse lunges','Legs','6 each side']
- ],
- cardio: [
-  ['Marching in place','Cardio','2 minutes'],
-  ['Step touches','Cardio','2 minutes'],
-  ['Easy dancing','Cardio','2 minutes'],
-  ['Brisk walking','Cardio','5 minutes'],
-  ['Standing knee lifts','Cardio','1 minute']
- ],
- flexibility: [
-  ['Shoulder stretches','Upper body','20 seconds'],
-  ['Gentle hamstring stretch','Legs','20 seconds'],
-  ['Cat-cow stretch','Back mobility','8 reps'],
-  ['Side stretch','Mobility','20 seconds'],
-  ['Gentle breathing','Recovery','1 minute']
- ],
- core: [
-  ['Bird dogs','Core','8 each side'],
-  ['Dead bugs','Core','8 reps'],
-  ['Modified plank','Stability','10–15 seconds'],
-  ['Glute bridges','Hips and core','10 reps'],
-  ['Gentle stretching','Recovery','2 minutes']
- ]
-};
+/* FITORA AI CONNECTION */
+const FITORA_AI_URL = "https://fitora-ai.7y6nzb8jdn.workers.dev/chat";
+let chatHistory = JSON.parse(localStorage.getItem("fitoraChatHistory") || "[]");
 
-// HOME EXERCISES: NO GYM EQUIPMENT
-const homeExercises = exercises;
+async function askFitoraAI(message, history = []) {
+ const response = await fetch(FITORA_AI_URL, {
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({message,history})
+ });
+ if(!response.ok) {
+  const errorText = await response.text();
+  throw new Error("FITORA AI request failed ("+response.status+"). "+errorText.slice(0,180));
+ }
+ const data = await response.json();
+ if(!data.reply) throw new Error("The AI server returned no reply.");
+ return data.reply;
+}
 
-// GYM EXERCISES: EQUIPMENT OPTIONS
-const gymExercises = {
- ...exercises,
- upper: [
-  ['Chest press machine','Chest','8–12 reps'],
-  ['Lat pulldown machine','Back','8–12 reps'],
-  ['Seated row machine','Back','8–12 reps'],
-  ['Shoulder press machine','Shoulders','8–12 reps'],
-  ['Cable triceps pushdown','Arms','8–12 reps']
- ],
- lower: [
-  ['Leg press machine','Legs','8–12 reps'],
-  ['Seated leg curl','Hamstrings','8–12 reps'],
-  ['Leg extension machine','Quadriceps','8–12 reps'],
-  ['Calf raise machine','Calves','10–12 reps'],
-  ['Bodyweight glute bridges','Hips','10 reps']
- ]
-};
- let deferredInstallPrompt = null;
+function addChatMessage(message, role) {
+ const messages = document.getElementById("chatMessages");
+ const item = document.createElement("div");
+ item.className = "ai-message " + (role === "user" ? "ai-user" : "ai-assistant");
+ item.textContent = message;
+ messages.appendChild(item);
+ messages.scrollTop = messages.scrollHeight;
+ return item;
+}
 
-window.addEventListener('beforeinstallprompt', function(event) {
-  event.preventDefault();
-  deferredInstallPrompt = event;
+async function sendFitoraChat() {
+ const input = document.getElementById("chatInput");
+ const button = document.getElementById("chatSend");
+ const message = input.value.trim();
+ if(!message) return;
+
+ input.value = "";
+ addChatMessage(message,"user");
+ button.disabled = true;
+ button.textContent = "…";
+ const thinking = addChatMessage("FITORA is thinking...","assistant");
+
+ try {
+  const history = chatHistory.slice(-12);
+  const reply = await askFitoraAI(
+   "You are FITORA, a friendly and responsible fitness coach. Give clear, age-appropriate guidance. Never recommend extreme exercise, restrictive diets, calorie limits, fasting, weight-loss plans for minors, supplements or training through pain. Encourage rest, balanced meals and trusted adult or professional support for health concerns. User message: "+message,
+   history
+  );
+  thinking.textContent = reply;
+  chatHistory.push({role:"user",content:message},{role:"model",content:reply});
+  chatHistory = chatHistory.slice(-12);
+  localStorage.setItem("fitoraChatHistory",JSON.stringify(chatHistory));
+ } catch(error) {
+  thinking.textContent = "I couldn't connect to FITORA AI. Please try again. If this continues, check your Cloudflare Worker and its /chat endpoint.\n\n"+error.message;
+ }
+ button.disabled = false;
+ button.textContent = "Send";
+}
+
+/* SAVED ACTIVITY */
+let workouts = Number(localStorage.getItem("fitoraWorkouts") || 0);
+let minutes = Number(localStorage.getItem("fitoraMinutes") || 0);
+let savedPlan = localStorage.getItem("fitoraPlan");
+let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt",function(event){
+ event.preventDefault();
+ deferredInstallPrompt = event;
 });
 
-async function installFitora() {
-  const message = document.getElementById('installMessage');
-
-  if (window.matchMedia('(display-mode: standalone)').matches) {
-    message.textContent = 'FITORA is already installed!';
-    return;
-  }
-
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    const result = await deferredInstallPrompt.userChoice;
-    message.textContent = result.outcome === 'accepted'
-      ? 'FITORA installation accepted! ❤️'
-      : 'You can install FITORA anytime.';
-    deferredInstallPrompt = null;
-    return;
-  }
-
-  message.textContent = 'On iPhone: Open FITORA in Safari, tap Share, choose Add to Home Screen, then tap Add.';
+async function installFitora(){
+ const message = document.getElementById("installMessage");
+ if(window.matchMedia("(display-mode: standalone)").matches){
+  message.textContent = "FITORA is already installed!";
+  return;
+ }
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const result = await deferredInstallPrompt.userChoice;
+  message.textContent = result.outcome === "accepted" ? "FITORA installation accepted! ❤️" : "You can install FITORA anytime.";
+  deferredInstallPrompt = null;
+  return;
+ }
+ message.textContent = "On iPhone: Open FITORA in Safari, tap Share, choose Add to Home Screen, then tap Add.";
 }
-function dietNext(){
- const goal = document.getElementById('dietGoal').value;
- const age = Number(document.getElementById('dietAge').value);
 
- if(!goal){
-  alert('Please select your goal.');
-  return;
- }
+/* EXERCISE LIBRARY */
+const exercises = {
+ full:[
+  ["Bodyweight squats","Leg strength","8–12 reps"],
+  ["Wall push-ups","Upper body","8–12 reps"],
+  ["Glute bridges","Hip strength","10 reps"],
+  ["Bird dogs","Core stability","8 each side"],
+  ["Marching in place","Cardio","2 minutes"]
+ ],
+ upper:[
+  ["Wall push-ups","Upper body","8–12 reps"],
+  ["Arm circles","Shoulder mobility","30 seconds"],
+  ["Wall angels","Shoulder mobility","8 reps"],
+  ["Bird dogs","Core stability","8 each side"],
+  ["Standing arm raises","Shoulders","10 reps"]
+ ],
+ lower:[
+  ["Bodyweight squats","Legs","8–12 reps"],
+  ["Glute bridges","Hips","10 reps"],
+  ["Calf raises","Lower legs","12 reps"],
+  ["Standing leg raises","Legs","8 each side"],
+  ["Reverse lunges","Legs","6 each side"]
+ ],
+ cardio:[
+  ["Marching in place","Cardio","2 minutes"],
+  ["Step touches","Cardio","2 minutes"],
+  ["Easy dancing","Cardio","2 minutes"],
+  ["Brisk walking","Cardio","5 minutes"],
+  ["Standing knee lifts","Cardio","1 minute"]
+ ],
+ flexibility:[
+  ["Shoulder stretches","Upper body","20 seconds"],
+  ["Gentle hamstring stretch","Legs","20 seconds"],
+  ["Cat-cow stretch","Back mobility","8 reps"],
+  ["Side stretch","Mobility","20 seconds"],
+  ["Gentle breathing","Recovery","1 minute"]
+ ],
+ core:[
+  ["Bird dogs","Core","8 each side"],
+  ["Dead bugs","Core","8 reps"],
+  ["Modified plank","Stability","10–15 seconds"],
+  ["Glute bridges","Hips and core","10 reps"],
+  ["Gentle stretching","Recovery","2 minutes"]
+ ]
+};
 
- if(!age || age < 5 || age > 100){
-  alert('Please enter a valid age.');
-  return;
- }
+const homeExercises = exercises;
+const gymExercises = {
+ ...exercises,
+ upper:[
+  ["Chest press machine","Chest","8–12 reps"],
+  ["Lat pulldown machine","Back","8–12 reps"],
+  ["Seated row machine","Back","8–12 reps"],
+  ["Shoulder press machine","Shoulders","8–12 reps"],
+  ["Cable triceps pushdown","Arms","8–12 reps"]
+ ],
+ lower:[
+  ["Leg press machine","Legs","8–12 reps"],
+  ["Seated leg curl","Hamstrings","8–12 reps"],
+  ["Leg extension machine","Quadriceps","8–12 reps"],
+  ["Calf raise machine","Calves","10–12 reps"],
+  ["Bodyweight glute bridges","Hips","10 reps"]
+ ]
+};
 
-generateDiet();
+function renderExercises(list){
+ const getPhoto = name => {
+  const n = name.toLowerCase();
+  if(/stretch|breathing|yoga|cat-cow/.test(n)) return "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80";
+  if(/walk|march|cardio|dancing|step/.test(n)) return "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=800&q=80";
+  if(/squat|leg|calf|glute|bridge/.test(n)) return "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80";
+  if(/push|arm|shoulder|wall angel/.test(n)) return "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80";
+  return "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800&q=80";
+ };
+ return list.map(e=>{
+  const name=e[0];
+  const video="https://www.youtube.com/results?search_query="+encodeURIComponent(name+" exercise proper form tutorial");
+  return `<div class="exercise exercise-photo-card">
+   <img class="exercise-image" src="${getPhoto(name)}" alt="${name} exercise" loading="lazy">
+   <div class="exercise-content">
+    <strong>${name}</strong><span>${e[1]} · ${e[2]}</span>
+    <span class="exercise-sets">3 sets · Take comfortable breaks</span>
+    <a class="video-link" href="${video}" target="_blank" rel="noopener noreferrer">▶ Find a tutorial on YouTube</a>
+   </div>
+  </div>`;
+ }).join("");
 }
-// FITORA AI NUTRITION PLANNER
-function generateDiet(){
 
- const goal = document.getElementById('dietGoal').value;
+/* AI WEEKLY WORKOUT PLAN */
+async function generatePlan(){
+ const button = document.getElementById("weeklyButton");
+ const goal = document.getElementById("goal").value;
+ const level = document.getElementById("level").value;
+ const place = document.getElementById("place").value;
+ const days = Number(document.getElementById("days").value);
+ const time = Number(document.getElementById("time").value);
 
- if(!goal){
-  alert('Please select your nutrition goal first.');
-  return;
+ button.disabled = true;
+ button.textContent = "⌛ FITORA AI IS THINKING...";
+ navigate("plans");
+
+ const result = document.getElementById("weeklyResult");
+ result.innerHTML = `<div class="day" style="text-align:center;padding:40px 20px">
+  <div style="font-size:45px;animation:spin 1.5s linear infinite">✦</div>
+  <h2>FITORA AI IS THINKING...</h2><p class="small">Building your personalised workout plan</p>
+  <div><span class="thinking-dot">●</span> <span class="thinking-dot">●</span> <span class="thinking-dot">●</span></div>
+ </div>`;
+
+ const prompt = `Create a clear weekly fitness workout plan for FITORA.
+Preferences:
+Main goal: ${goal}
+Experience: ${level}
+Location/equipment: ${place}
+Training days: ${days} days per week
+Session length: ${time} minutes.
+Write a practical plan with days of the week, warm-up, exercises, suggested comfortable repetitions or time, rest/recovery days, and a short cool-down. Make it beginner-safe and realistic. Avoid extreme intensity, unsafe exercises, training through pain, or claiming guaranteed results. Include alternatives if an exercise is difficult. Do not include diet or weight-loss advice. Use plain text with clear headings.`;
+
+ try {
+  const reply = await askFitoraAI(prompt);
+  result.innerHTML = "";
+  const heading = document.createElement("div");
+  heading.className = "eyebrow";
+  heading.textContent = "✦ FITORA AI WORKOUT PLAN";
+  const title = document.createElement("h2");
+  title.textContent = goal;
+  const info = document.createElement("p");
+  info.className = "small";
+  info.textContent = `${level} · ${place} · ${days} training days · ${time} minutes`;
+  const output = document.createElement("div");
+  output.className = "ai-output";
+  output.textContent = reply;
+  result.append(heading,title,info,output);
+  localStorage.setItem("fitoraAIPlanText",reply);
+  localStorage.setItem("fitoraPlan",result.innerHTML);
+  localStorage.setItem("fitoraGoal",goal);
+  document.getElementById("latest").textContent = goal+" · "+days+" training days";
+ } catch(error) {
+  result.innerHTML = "";
+  const heading = document.createElement("h2");
+  heading.textContent = "Couldn't reach FITORA AI";
+  const output = document.createElement("p");
+  output.textContent = "Please check your internet connection and Cloudflare Worker. "+error.message;
+  result.append(heading,output);
  }
+ button.disabled = false;
+ button.textContent = "✦ Generate my weekly plan →";
+}
 
- const result = document.getElementById('dietResult');
-const totalMealIdeas = 80;
+/* AI DAILY WORKOUT */
+async function generateDaily(){
+ const type = document.getElementById("dailyType").value;
+ const duration = Number(document.getElementById("dailyTime").value);
+ const button = document.getElementById("dailyButton");
+ const result = document.getElementById("dailyResult");
+ button.disabled = true;
+ button.textContent = "⌛ FITORA AI IS THINKING...";
+ result.innerHTML = `<div class="card" style="text-align:center;padding:35px"><h2>✦ FITORA AI IS BUILDING YOUR SESSION</h2><p>Please wait...</p><span class="thinking-dot">●</span> <span class="thinking-dot">●</span> <span class="thinking-dot">●</span></div>`;
+
+ const prompt = `Create a safe ${duration}-minute ${type} workout session for FITORA. Include a gentle warm-up, a short list of exercises with clear instructions and beginner-friendly repetitions or time, rest breaks and a cool-down. Make it suitable for a general audience, offer easier alternatives, avoid extreme intensity and tell the user to stop if they feel pain, dizziness or unwell. No weight-loss or calorie advice. Use plain text.`;
+
+ try {
+  const reply = await askFitoraAI(prompt);
+  result.innerHTML = "";
+  const card = document.createElement("div");
+  card.className = "card";
+  const eyebrow = document.createElement("div");
+  eyebrow.className = "eyebrow";
+  eyebrow.textContent = "✦ FITORA AI DAILY SESSION";
+  const title = document.createElement("h2");
+  title.textContent = type;
+  const durationText = document.createElement("p");
+  durationText.textContent = duration+" minutes · Your AI-generated session";
+  const output = document.createElement("div");
+  output.className = "ai-output";
+  output.textContent = reply;
+  const complete = document.createElement("button");
+  complete.className = "primary";
+  complete.textContent = "Complete workout ✓";
+  complete.onclick = () => completeWorkout(duration);
+  card.append(eyebrow,title,durationText,output,complete);
+  result.appendChild(card);
+ } catch(error) {
+  result.textContent = "FITORA couldn't connect to its AI service. Please try again. "+error.message;
+ }
+ button.disabled = false;
+ button.textContent = "Generate today's workout →";
+}
+
+/* NUTRITION PLANNER AND 80 MEAL IDEAS */
 const meals = [
-  // BREAKFAST
-  { name: "Breakfast 1", food: "Scrambled eggs, wholegrain toast and fruit" },
-  { name: "Breakfast 2", food: "Greek yoghurt, oats, banana and honey" },
-  { name: "Breakfast 3", food: "Cheese sandwich and milk" },
-  { name: "Breakfast 4", food: "Foul medames, baladi bread and tomatoes" },
-  { name: "Breakfast 5", food: "Oatmeal with dates and milk" },
-  { name: "Breakfast 6", food: "Boiled eggs, cucumber and toast" },
-  { name: "Breakfast 7", food: "Labneh sandwich with olives and fruit" },
-  { name: "Breakfast 8", food: "Banana pancakes with yoghurt" },
-  { name: "Breakfast 9", food: "Peanut butter toast and a banana" },
-  { name: "Breakfast 10", food: "Cottage cheese, tomatoes and bread" },
-  { name: "Breakfast 11", food: "Avocado and egg toast" },
-  { name: "Breakfast 12", food: "Homemade cheese omelette and fruit" },
+["Breakfast","Scrambled eggs, wholegrain toast and fruit"],
+["Breakfast","Greek yoghurt, oats, banana and honey"],
+["Breakfast","Cheese sandwich and milk"],
+["Breakfast","Foul medames, baladi bread and tomatoes"],
+["Breakfast","Oatmeal with dates and milk"],
+["Breakfast","Boiled eggs, cucumber and toast"],
+["Breakfast","Labneh sandwich with olives and fruit"],
+["Breakfast","Banana pancakes with yoghurt"],
+["Breakfast","Peanut butter toast and a banana"],
+["Breakfast","Cottage cheese, tomatoes and bread"],
+["Breakfast","Avocado and egg toast"],
+["Breakfast","Homemade cheese omelette and fruit"],
+["Lunch","Grilled chicken, rice and vegetables"],
+["Lunch","Tuna sandwich with cucumber and tomatoes"],
+["Lunch","Lentil soup, bread and a side salad"],
+["Lunch","Egyptian koshari with tomato sauce"],
+["Lunch","Grilled kofta, rice and vegetables"],
+["Lunch","Chicken shawarma wrap with salad"],
+["Lunch","Baked fish, potatoes and salad"],
+["Lunch","Pasta with tomato sauce and chicken"],
+["Lunch","Homemade chicken fajita wrap"],
+["Lunch","Grilled salmon with rice and broccoli"],
+["Lunch","Bean and vegetable rice bowl"],
+["Lunch","Chicken and vegetable couscous"],
+["Dinner","Fish, potatoes and fresh salad"],
+["Dinner","Chicken pasta with vegetables"],
+["Dinner","Beans, rice and cooked vegetables"],
+["Dinner","Egg and cheese sandwich with vegetables"],
+["Dinner","Homemade chicken soup and bread"],
+["Dinner","Grilled vegetables with rice and yoghurt"],
+["Dinner","Baked potatoes with tuna and salad"],
+["Dinner","Homemade meatballs with pasta"],
+["Dinner","Chicken and vegetable stir-fry with rice"],
+["Dinner","Homemade lentil and vegetable stew"],
+["Dinner","Grilled halloumi with pita and salad"],
+["Dinner","Baked chicken with sweet potatoes"],
+["Snack","Apple slices and peanut butter"],
+["Snack","Yoghurt and fresh fruit"],
+["Snack","Cheese sandwich"],
+["Snack","Dates and milk"],
+["Snack","Banana and nuts"],
+["Snack","Hummus with cucumber and carrots"],
+["Snack","Popcorn and fruit"],
+["Snack","Toast with avocado"],
+["Snack","Smoothie made with milk and fruit"],
+["Snack","Yoghurt with granola"],
+["Snack","Boiled egg and crackers"],
+["Snack","Homemade banana bread and milk"],
+["Breakfast","Shakshuka with bread"],
+["Breakfast","Overnight oats with strawberries"],
+["Breakfast","Turkey and cheese sandwich"],
+["Breakfast","French toast with fresh fruit"],
+["Breakfast","Yoghurt bowl with nuts and dates"],
+["Breakfast","Egg and avocado wrap"],
+["Breakfast","Homemade spinach and cheese pastry"],
+["Breakfast","Milk smoothie with banana and oats"],
+["Lunch","Beef kofta with pita and tahini"],
+["Lunch","Chicken pesto pasta with vegetables"],
+["Lunch","Homemade beef burger with potato wedges"],
+["Lunch","Baked macaroni with minced meat"],
+["Lunch","Grilled chicken Caesar-style wrap"],
+["Lunch","Stuffed peppers with rice and meat"],
+["Lunch","Shrimp rice bowl with vegetables"],
+["Lunch","Falafel sandwich with tahini and salad"],
+["Dinner","Homemade vegetable pizza with cheese"],
+["Dinner","Chicken biryani with yoghurt"],
+["Dinner","Beef and vegetable noodles"],
+["Dinner","Baked salmon with couscous"],
+["Dinner","Egyptian molokhia with chicken and rice"],
+["Dinner","Stuffed courgettes with tomato sauce"],
+["Dinner","Homemade chicken quesadilla"],
+["Dinner","Lentil curry with rice"],
+["Snack","Strawberries with yoghurt"],
+["Snack","Homemade cheese and spinach toastie"],
+["Snack","Mango smoothie with milk"],
+["Snack","Pita bread with hummus"],
+["Snack","Corn on the cob"],
+["Snack","Homemade fruit salad"],
+["Snack","Crackers with cheese"],
+["Snack","Oat and banana muffins"]
+];
 
-  // LUNCH
-  { name: "Lunch 1", food: "Grilled chicken, rice and vegetables" },
-  { name: "Lunch 2", food: "Tuna sandwich with cucumber and tomatoes" },
-  { name: "Lunch 3", food: "Lentil soup, bread and a side salad" },
-  { name: "Lunch 4", food: "Egyptian koshari with tomato sauce" },
-  { name: "Lunch 5", food: "Grilled kofta, rice and vegetables" },
-  { name: "Lunch 6", food: "Chicken shawarma wrap with salad" },
-  { name: "Lunch 7", food: "Baked fish, potatoes and salad" },
-  { name: "Lunch 8", food: "Pasta with tomato sauce and chicken" },
-  { name: "Lunch 9", food: "Homemade chicken fajita wrap" },
-  { name: "Lunch 10", food: "Grilled salmon with rice and broccoli" },
-  { name: "Lunch 11", food: "Bean and vegetable rice bowl" },
-  { name: "Lunch 12", food: "Chicken and vegetable couscous" },
-
-  // DINNER
-  { name: "Dinner 1", food: "Fish, potatoes and fresh salad" },
-  { name: "Dinner 2", food: "Chicken pasta with vegetables" },
-  { name: "Dinner 3", food: "Beans, rice and cooked vegetables" },
-  { name: "Dinner 4", food: "Egg and cheese sandwich with vegetables" },
-  { name: "Dinner 5", food: "Homemade chicken soup and bread" },
-  { name: "Dinner 6", food: "Grilled vegetables with rice and yoghurt" },
-  { name: "Dinner 7", food: "Baked potatoes with tuna and salad" },
-  { name: "Dinner 8", food: "Homemade meatballs with pasta" },
-  { name: "Dinner 9", food: "Chicken and vegetable stir-fry with rice" },
-  { name: "Dinner 10", food: "Homemade lentil and vegetable stew" },
-  { name: "Dinner 11", food: "Grilled halloumi with pita and salad" },
-  { name: "Dinner 12", food: "Baked chicken with sweet potatoes" },
-
-  // SNACKS
-  { name: "Snack 1", food: "Apple slices and peanut butter" },
-  { name: "Snack 2", food: "Yoghurt and fresh fruit" },
-  { name: "Snack 3", food: "Cheese sandwich" },
-  { name: "Snack 4", food: "Dates and milk" },
-  { name: "Snack 5", food: "Banana and nuts" },
-  { name: "Snack 6", food: "Hummus with cucumber and carrots" },
-  { name: "Snack 7", food: "Popcorn and fruit" },
-  { name: "Snack 8", food: "Toast with avocado" },
-  { name: "Snack 9", food: "Smoothie made with milk and fruit" },
-  { name: "Snack 10", food: "Yoghurt with granola" },
-  { name: "Snack 11", food: "Boiled egg and crackers" },
-  { name: "Snack 12", food: "Homemade banana bread and milk" },
-
-  // MORE BREAKFAST IDEAS
-  { name: "Breakfast 13", food: "Shakshuka with bread" },
-  { name: "Breakfast 14", food: "Overnight oats with strawberries" },
-  { name: "Breakfast 15", food: "Turkey and cheese sandwich" },
-  { name: "Breakfast 16", food: "French toast with fresh fruit" },
-  { name: "Breakfast 17", food: "Yoghurt bowl with nuts and dates" },
-  { name: "Breakfast 18", food: "Egg and avocado wrap" },
-  { name: "Breakfast 19", food: "Homemade spinach and cheese pastry" },
-  { name: "Breakfast 20", food: "Milk smoothie with banana and oats" },
-
-  // MORE LUNCH IDEAS
-  { name: "Lunch 13", food: "Beef kofta with pita and tahini" },
-  { name: "Lunch 14", food: "Chicken pesto pasta with vegetables" },
-  { name: "Lunch 15", food: "Homemade beef burger with potato wedges" },
-  { name: "Lunch 16", food: "Baked macaroni with minced meat" },
-  { name: "Lunch 17", food: "Grilled chicken Caesar-style wrap" },
-  { name: "Lunch 18", food: "Stuffed peppers with rice and meat" },
-  { name: "Lunch 19", food: "Shrimp rice bowl with vegetables" },
-  { name: "Lunch 20", food: "Falafel sandwich with tahini and salad" },
-
-  // MORE DINNER IDEAS
-  { name: "Dinner 13", food: "Homemade vegetable pizza with cheese" },
-  { name: "Dinner 14", food: "Chicken biryani with yoghurt" },
-  { name: "Dinner 15", food: "Beef and vegetable noodles" },
-  { name: "Dinner 16", food: "Baked salmon with couscous" },
-  { name: "Dinner 17", food: "Egyptian molokhia with chicken and rice" },
-  { name: "Dinner 18", food: "Stuffed courgettes with tomato sauce" },
-  { name: "Dinner 19", food: "Homemade chicken quesadilla" },
-  { name: "Dinner 20", food: "Lentil curry with rice" },
-
-  // MORE SNACK IDEAS
-  { name: "Snack 13", food: "Strawberries with yoghurt" },
-  { name: "Snack 14", food: "Homemade cheese and spinach toastie" },
-  { name: "Snack 15", food: "Mango smoothie with milk" },
-  { name: "Snack 16", food: "Pita bread with hummus" },
-  { name: "Snack 17", food: "Corn on the cob" },
-  { name: "Snack 18", food: "Homemade fruit salad" },
-  { name: "Snack 19", food: "Crackers with cheese" },
-  { name: "Snack 20", food: "Oat and banana muffins" }
-
- ];
-
-
- const resultsHTML = `
-  <div class="card">
-   <div class="eyebrow">✦ FITORA NUTRITION</div>
-   <h2>Your meal ideas</h2>
-   <p class="muted">Stay nourished, hydrated and energised throughout your day.</p>
-
-   ${[...meals].sort(() => Math.random() - 0.5).slice(0, 8).map(meal => `
-    <div class="exercise">
-     <span>${meal.food}</span>
-    </div>
-   `).join('')}
-  </div>
-  <button class="primary" onclick="generateDiet()">
-   ↻ Generate a new selection
-  </button>
- `;
-
- result.innerHTML = `
-  <div class="card" style="text-align:center;padding:40px 20px;">
-   <div style="font-size:42px;animation:fitoraPulse 1.5s infinite;">✦</div>
-   <h2>FITORA AI Coach</h2>
-   <p class="muted">Creating your nutrition experience...</p>
-   <div style="height:5px;background:#29233d;border-radius:20px;overflow:hidden;margin:25px 0;">
-    <div style="height:100%;width:100%;background:linear-gradient(90deg,#8055ff,#c49aff);transform-origin:left;animation:fitoraLoading 5s linear forwards;"></div>
-   </div>
-   <p class="muted">Preparing something just for you.</p>
-  </div>
- `;
-
- setTimeout(() => {
-  result.innerHTML = `
-   <div class="card" style="text-align:center;padding:30px 22px;">
-    <div style="font-size:38px;margin-bottom:15px;">♡</div>
-    <div class="eyebrow">✦ FITORA WELLNESS</div>
-    <h2>A little reminder before we begin</h2>
-    <p class="muted">
-     Your health comes first. These are general food suggestions,
-     not a personalised medical diet. Choose foods that meet your
-     needs, check for allergies and enjoy a balanced variety.
-    </p>
-    <p class="small">If you have specific dietary or medical needs, ask a qualified healthcare professional for guidance.</p>
-    <button class="primary" id="dietContinue">Continue</button>
-   </div>
-  `;
-
-  document.getElementById('dietContinue').addEventListener('click', () => {
-   result.innerHTML = resultsHTML;
-  });
- }, 5000);
-
+function dietNext(){
+ const goal = document.getElementById("dietGoal").value;
+ const age = Number(document.getElementById("dietAge").value);
+ if(!goal){alert("Please select your goal.");return;}
+ if(!age || age < 5 || age > 100){alert("Please enter a valid age.");return;}
+ generateDiet();
 }
 
- function switchAuth(mode){
- document.getElementById('signupForm').classList.toggle('active',mode==='signup');
- document.getElementById('loginForm').classList.toggle('active',mode==='login');
- document.getElementById('signupTab').classList.toggle('selected',mode==='signup');
- document.getElementById('loginTab').classList.toggle('selected',mode==='login');
+function generateDiet(){
+ const goal = document.getElementById("dietGoal").value;
+ const age = Number(document.getElementById("dietAge").value);
+ if(!goal){alert("Please select your nutrition goal first.");return;}
+ const result = document.getElementById("dietResult");
+ result.innerHTML = `<div class="card" style="text-align:center;padding:40px 20px">
+  <div style="font-size:42px;animation:fitoraPulse 1.5s infinite">✦</div>
+  <h2>FITORA AI Coach</h2><p>Preparing your nutrition experience...</p>
+  <div style="height:5px;background:#29233d;border-radius:20px;overflow:hidden;margin:25px 0"><div style="height:100%;width:100%;background:linear-gradient(90deg,#a80018,#ff2638);transform-origin:left;animation:loadingProgress 2s linear forwards"></div></div>
+ </div>`;
+
+ setTimeout(()=>{
+  result.innerHTML = `<div class="card" style="text-align:center;padding:30px 22px">
+   <div style="font-size:38px;margin-bottom:15px">♡</div>
+   <div class="eyebrow">✦ FITORA WELLNESS</div>
+   <h2>A little reminder before we begin</h2>
+   <p>Your health comes first. These are general food suggestions, not a personalised medical diet. Choose foods that meet your needs, check for allergies and enjoy a balanced variety.</p>
+   <p class="small">If you are still growing, your body needs enough food and energy. FITORA does not provide restrictive diets, calorie targets or weight-loss plans. Ask a trusted adult or qualified healthcare professional about specific dietary or medical needs.</p>
+   <button class="primary" id="dietContinue">Continue</button>
+  </div>`;
+  document.getElementById("dietContinue").addEventListener("click",()=>{
+   const selected = [...meals].sort(()=>Math.random()-.5).slice(0,8);
+   const mealCard = document.createElement("div");
+   mealCard.className = "card";
+   const eyebrow = document.createElement("div");
+   eyebrow.className = "eyebrow";
+   eyebrow.textContent = "✦ FITORA NUTRITION";
+   const title = document.createElement("h2");
+   title.textContent = "Your meal ideas";
+   const intro = document.createElement("p");
+   intro.textContent = "A selection of meal ideas to help you enjoy a varied and balanced day.";
+   mealCard.append(eyebrow,title,intro);
+   selected.forEach(meal=>{
+    const item = document.createElement("div");
+    item.className = "exercise";
+    const category = document.createElement("strong");
+    category.textContent = meal[0];
+    const food = document.createElement("span");
+    food.textContent = meal[1];
+    item.append(category,food);
+    mealCard.appendChild(item);
+   });
+   const guide = document.createElement("div");
+   guide.className = "card";
+   guide.innerHTML = '<div class="eyebrow">✦ AI NUTRITION GUIDE</div><h2>Ask FITORA for ideas</h2><p class="small">Get general suggestions for balanced meals, hydration and food variety.</p><button class="primary" id="nutritionAIButton">Create my nutrition guide →</button><div id="nutritionAIResult" class="ai-output"></div>';
+   result.innerHTML = "";
+   result.append(mealCard,guide);
+   document.getElementById("nutritionAIButton").onclick = async function(){
+    const aiButton = this;
+    const aiResult = document.getElementById("nutritionAIResult");
+    aiButton.disabled = true;
+    aiButton.textContent = "FITORA IS THINKING...";
+    aiResult.textContent = "";
+    try{
+     const reply = await askFitoraAI(`Give general, age-appropriate nutrition guidance for someone aged ${age} whose goal is ${goal}. Do not provide calorie targets, weight-loss advice, restrictive diets, fasting, supplements or meal skipping. Encourage regular balanced meals, variety, hydration and enough food to support growth and activity. Do not claim this is a medical diet. Keep it friendly and practical.`);
+     aiResult.textContent = reply;
+    }catch(error){
+     aiResult.textContent = "Couldn't connect to FITORA AI. Please try again. "+error.message;
+    }
+    aiButton.disabled = false;
+    aiButton.textContent = "Create my nutrition guide →";
+   };
+  });
+ },1500);
+}
+
+/* SIGN UP AND LOGIN */
+function switchAuth(mode){
+ document.getElementById("signupForm").classList.toggle("active",mode==="signup");
+ document.getElementById("loginForm").classList.toggle("active",mode==="login");
+ document.getElementById("signupTab").classList.toggle("selected",mode==="signup");
+ document.getElementById("loginTab").classList.toggle("selected",mode==="login");
 }
 
 function enterApp(profile){
- localStorage.setItem('fitoraProfile',JSON.stringify(profile));
- document.getElementById('authScreen').classList.add('hidden');
- document.getElementById('app').classList.remove('hidden');
- document.getElementById('profileName').textContent='Welcome, '+profile.name+'!';
- document.getElementById('profileEmail').textContent=profile.email;
+ localStorage.setItem("fitoraProfile",JSON.stringify(profile));
+ document.getElementById("authScreen").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ document.getElementById("profileName").textContent="Welcome, "+profile.name+"!";
+ document.getElementById("profileEmail").textContent=profile.email;
  update();
 }
-const menuHint = document.getElementById('menuHint');
 
-if (menuHint) {
-  menuHint.style.display = 'flex';
-  menuHint.style.animation = 'none';
-  void menuHint.offsetWidth;
-  menuHint.style.animation = 'hintFade 5s ease forwards';
-
-  setTimeout(function () {
-    menuHint.style.display = 'none';
-  }, 5000);
-}
-document.getElementById('signupForm').addEventListener('submit',function(event){
+document.getElementById("signupForm").addEventListener("submit",function(event){
  event.preventDefault();
- const name=document.getElementById('signupName').value.trim();
- const email=document.getElementById('signupEmail').value.trim().toLowerCase();
- const password=document.getElementById('signupPassword').value;
-
- if(!name||!email||password.length<6){
-  alert('Please enter your name, a valid email and a password of at least 6 characters.');
-  return;
- }
-
+ const name=document.getElementById("signupName").value.trim();
+ const email=document.getElementById("signupEmail").value.trim().toLowerCase();
+ const password=document.getElementById("signupPassword").value;
+ if(!name||!email||password.length<6){alert("Please enter your name, a valid email and a password of at least 6 characters.");return;}
  enterApp({name,email});
 });
 
-document.getElementById('loginForm').addEventListener('submit',function(event){
+document.getElementById("loginForm").addEventListener("submit",function(event){
  event.preventDefault();
- const email=document.getElementById('loginEmail').value.trim().toLowerCase();
- const profile=JSON.parse(localStorage.getItem('fitoraProfile')||'null');
-
- if(profile&&profile.email===email){
-  enterApp(profile);
- }else{
-  alert('No matching local profile was found on this device. Please sign up first.');
- }
+ const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+ const profile=JSON.parse(localStorage.getItem("fitoraProfile")||"null");
+ if(profile&&profile.email===email){enterApp(profile);}
+ else{alert("No matching local profile was found on this device. Please sign up first.");}
 });
 
 function signOut(){
- localStorage.removeItem('fitoraProfile');
- document.getElementById('app').classList.add('hidden');
- document.getElementById('authScreen').classList.remove('hidden');
- switchAuth('signup');
+ localStorage.removeItem("fitoraProfile");
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("authScreen").classList.remove("hidden");
+ switchAuth("signup");
 }
 
-
-function toggleMenu(){
- const menu = document.getElementById('menuPanel');
- menu.classList.toggle('open');
-}
-
-
+/* NAVIGATION */
+function toggleMenu(){document.getElementById("menuPanel").classList.toggle("open");}
 
 function navigate(id){
- const pages = document.querySelectorAll('.page');
-
- pages.forEach(page => {
-  page.classList.remove('active');
-  page.classList.remove('page-enter');
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active","page-enter");
  });
-
- const target = document.getElementById(id);
- if (!target) return;
-
- target.classList.add('active');
-
+ const target=document.getElementById(id);
+ if(!target)return;
+ target.classList.add("active");
  void target.offsetWidth;
- target.classList.add('page-enter');
-
- document.getElementById('menuPanel').classList.remove('open');
+ target.classList.add("page-enter");
+ document.getElementById("menuPanel").classList.remove("open");
  update();
- window.scrollTo({top:0,behavior:'smooth'});
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-
-function renderExercises(list){
- const getPhoto=(name)=>{
-  const n=name.toLowerCase();
-
-  if(/stretch|breathing|yoga|cat-cow/.test(n)){
-   return 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80';
-  }
-  if(/walk|march|cardio|dancing|step/.test(n)){
-   return 'https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=800&q=80';
-  }
-  if(/squat|leg|calf|glute|bridge/.test(n)){
-   return 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80';
-  }
-  if(/push|arm|shoulder|wall angel/.test(n)){
-   return 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80';
-  }
-  return 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800&q=80';
- };
-
- return list.map(e=>{
-  const name=e[0];
-  const photo=getPhoto(name);
-  const video='https://www.youtube.com/results?search_query='+
-   encodeURIComponent(name+' exercise proper form tutorial');
-
-  return `
-   <div class="exercise exercise-photo-card">
-    <img class="exercise-image" src="${photo}" alt="${name} exercise" loading="lazy">
-    <div class="exercise-content">
-     <strong>${name}</strong>
-     <span>${e[1]} · ${e[2]}</span>
-     <span class="exercise-sets">3 sets · Take comfortable breaks</span>
-     <a class="video-link" href="${video}" target="_blank" rel="noopener noreferrer">
-      ▶ Find a tutorial on YouTube
-     </a>
-    </div>
-   </div>
-  `;
- }).join('');
-}
-
-function generatePlan(){
-  const generateButton = document.querySelector(
-  'button[onclick="generatePlan()"]'
- );
-
- if(generateButton){
-  generateButton.disabled = true;
-  generateButton.textContent = '⌛ FITORA AI IS THINKING...';
- }
-
- document.getElementById('weeklyResult').innerHTML = `
-  <div class="day" style="text-align:center;padding:40px 20px;">
-   <div style="font-size:45px;animation:spin 1.5s linear infinite;">✦</div>
-   <h2>FITORA AI IS THINKING...</h2>
-   <p class="small">Building your personalized workout plan</p>
-   <div style="display:flex;justify-content:center;gap:8px;">
-    <span class="thinking-dot">●</span>
-    <span class="thinking-dot">●</span>
-    <span class="thinking-dot">●</span>
-   </div>
-  </div>
- `;
-
- navigate('plans');
- 
- setTimeout(()=>{
- const goal=document.getElementById('goal').value;
- const level=document.getElementById('level').value;
- const place=document.getElementById('place').value;
- const days=Math.max(1,Math.min(5,Number(document.getElementById('days').value)));
- const time=Math.max(10,Number(document.getElementById('time').value));
-
- const sessions={
-  'General fitness':['full','cardio','flexibility','lower','upper'],
-  'Build strength':['upper','lower','full','upper','lower'],
-  'Improve endurance':['cardio','full','cardio','lower','flexibility'],
-  'Improve flexibility':['flexibility','flexibility','full','lower','upper'],
-  'Stay active':['full','cardio','lower','flexibility','upper']
- };
-
- const names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
- const selected=sessions[goal]||sessions['General fitness'];
-
- // Spread training days across the week.
- const trainingIndexes=Array.from({length:days},(_,i)=>
-  Math.round(i*6/Math.max(1,days-1))
- );
-
- let html=`
-  <div class="eyebrow">FITORA SMART WORKOUT PLAN</div>
-  <h2>${goal}</h2>
-  <p class="small">${level} · ${place} · ${days} training days · ${time} minutes</p>
- `;
-
- let workoutIndex=0;
-
- names.forEach((day,i)=>{
-  if(trainingIndexes.includes(i)){
-   const key=selected[workoutIndex%selected.length];
-   const exerciseLibrary = place.toLowerCase().includes('gym') ? gymExercises : homeExercises;
-const allExercises = exerciseLibrary[key] || exerciseLibrary.full;
-   const safeExercises=allExercises.slice(0,5);
-
-   html+=`
-    <div class="day">
-     <h3>${day} · <span class="badge">${key.toUpperCase()}</span></h3>
-     <p class="small">5 exercises · 3 sets each</p>
-     ${renderExercises(safeExercises)}
-     <p class="small">Rest 60–90 seconds when needed. Adjust the workout to your energy and ability.</p>
-    </div>
-   `;
-   workoutIndex++;
-  }else{
-   html+=`
-    <div class="day">
-     <h3>${day} · Recovery</h3>
-     <p class="small">Rest or enjoy gentle movement.</p>
-    </div>
-   `;
-  }
- });
-
- html+='<p class="small">FITORA tip: Start comfortably, focus on good technique, and stop if you feel pain or dizziness.</p>';
-
-    document.getElementById('weeklyResult').innerHTML=html;
- localStorage.setItem('fitoraPlan',html);
- localStorage.setItem('fitoraGoal',goal);
- document.getElementById('latest').textContent=goal+' · '+days+' training days';
-
- if(generateButton){
-  generateButton.disabled = false;
-  generateButton.textContent = 'Generate my weekly plan →';
- }
-
- navigate('plans');
-
- },5000);
-}         
-
-function generateDaily(){
- const type=document.getElementById('dailyType').value;
- const duration=Number(document.getElementById('dailyTime').value);
- const key=type.toLowerCase().includes('upper')?'upper':
-  type.toLowerCase().includes('lower')?'lower':
-  type.toLowerCase().includes('cardio')?'cardio':
-  type.toLowerCase().includes('flexibility')?'flexibility':
-  type.toLowerCase().includes('core')?'core':'full';
-
- document.getElementById('dailyResult').innerHTML=`
-  <div class="card">
-  <div class="eyebrow">✦ FITORA SMART COACH</div>
-<h2>Build your training plan.</h2>
-<p class="small">Tell us about your goals, experience and schedule. FITORA will create a weekly workout plan for you.</p>
-<div style="height:1px;background:#333;margin:20px 0;"></div>
-   <div class="eyebrow">YOUR DAILY SESSION</div>
-   <h2>${type}</h2>
-   <p>${duration} minutes · Beginner-friendly example</p>
-   ${renderExercises(exercises[key])}
-   <button class="primary" onclick="completeWorkout(${duration})">Complete workout ✓</button>
-  </div>
- `;
-}
-
+/* WORKOUT TRACKING */
 function completeWorkout(duration){
  workouts++;
  minutes+=duration;
- localStorage.setItem('fitoraWorkouts',workouts);
- localStorage.setItem('fitoraMinutes',minutes);
+ localStorage.setItem("fitoraWorkouts",workouts);
+ localStorage.setItem("fitoraMinutes",minutes);
  update();
- alert('Workout recorded. Great job!');
+ alert("Workout recorded. Great job!");
 }
 
 function update(){
- ['workoutCount','profileWorkouts'].forEach(id=>{
+ ["workoutCount","profileWorkouts"].forEach(id=>{
   document.getElementById(id).textContent=workouts;
  });
- ['minuteCount','profileMinutes'].forEach(id=>{
+ ["minuteCount","profileMinutes"].forEach(id=>{
   document.getElementById(id).textContent=minutes;
  });
 }
 
-document.getElementById('libraryItems').innerHTML=
+/* EXERCISE LIBRARY PAGE */
+document.getElementById("libraryItems").innerHTML =
  Object.values(exercises).flat()
  .filter((e,i,a)=>a.findIndex(x=>x[0]===e[0])===i)
- .map(e=>`
-  <div class="exercise">
-   <strong>${e[0]}</strong>
-   <span>${e[1]} · ${e[2]}</span>
-  </div>
- `).join('');
+ .map(e=>`<div class="exercise"><strong>${e[0]}</strong><span>${e[1]} · ${e[2]}</span></div>`)
+ .join("");
 
+/* RESTORE SAVED PLAN AND PROFILE */
 if(savedPlan){
- document.getElementById('weeklyResult').innerHTML=savedPlan;
- document.getElementById('latest').textContent=localStorage.getItem('fitoraGoal')||'Your saved plan';
+ document.getElementById("weeklyResult").innerHTML=savedPlan;
+ document.getElementById("latest").textContent=localStorage.getItem("fitoraGoal")||"Your saved plan";
 }
 
-const existingProfile=JSON.parse(localStorage.getItem('fitoraProfile')||'null');
+const existingProfile=JSON.parse(localStorage.getItem("fitoraProfile")||"null");
 if(existingProfile){
- document.getElementById('authScreen').classList.add('hidden');
- document.getElementById('app').classList.remove('hidden');
- document.getElementById('profileName').textContent='Welcome, '+existingProfile.name+'!';
- document.getElementById('profileEmail').textContent=existingProfile.email;
+ document.getElementById("authScreen").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ document.getElementById("profileName").textContent="Welcome, "+existingProfile.name+"!";
+ document.getElementById("profileEmail").textContent=existingProfile.email;
+}
+
+const menuHint=document.getElementById("menuHint");
+if(menuHint){
+ setTimeout(()=>{menuHint.style.display="none";},5000);
 }
 
 update();
 
-window.addEventListener('load', function () {
-  setTimeout(function () {
-    const loader = document.getElementById('fitoraLoader');
-    if (loader) loader.remove();
-  }, 3400);
+window.addEventListener("load",function(){
+ setTimeout(function(){
+  const loader=document.getElementById("fitoraLoader");
+  if(loader)loader.remove();
+ },3400);
 });
 </script>
-
 </body>
 </html>
